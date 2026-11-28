@@ -45,9 +45,9 @@ describe('OS from the User-Agent', () => {
         expect(parse(ua).os).toMatchObject({ name: 'windows-phone', version: { full: '10.0' } });
     });
 
-    it('reads iPadOS before iOS for an iPad that says iPhone OS', () => {
+    it('reads an iPad that says iPhone OS as iOS', () => {
         expect(parse('Mozilla/5.0 (iPad; CPU iPhone OS 3_2 like Mac OS X)').os).toMatchObject({
-            name: 'ipados',
+            name: 'ios',
         });
         expect(parse('Mozilla/5.0 (iPhone; CPU iPhone OS 17_5_1 like Mac OS X)').os).toMatchObject({
             name: 'ios',
@@ -118,9 +118,14 @@ describe('OS from Client Hints', () => {
         expect(result.os).toMatchObject({ name: 'harmonyos', version: { full: '4.2' } });
     });
 
-    it('keeps iPadOS when a hint says iOS', () => {
+    it('keeps iOS for an iPad when a hint says iOS', () => {
         const ua = 'Mozilla/5.0 (iPad; CPU OS 18_7 like Mac OS X) AppleWebKit/605.1.15';
-        expect(resolve(ua, hints({ platform: 'iOS' }), null).os.name).toBe('ipados');
+        expect(resolve(ua, hints({ platform: 'iOS' }), null).os.name).toBe('ios');
+    });
+
+    it('resolves an iPadOS platform hint to ios', () => {
+        const ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
+        expect(resolve(ua, hints({ platform: 'iPadOS' }), null).os.name).toBe('ios');
     });
 
     it('lets a stronger hint replace an unrelated UA OS and takes its version', () => {

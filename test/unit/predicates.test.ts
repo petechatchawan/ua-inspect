@@ -3,7 +3,6 @@ import {
     isBot,
     isDesktop,
     isIPad,
-    isIPadOS,
     isInApp,
     isMobile,
     isTablet,
@@ -12,7 +11,7 @@ import {
 } from '../../src/check';
 import { resolve } from '../../src/core/resolve';
 import { parse } from '../../src/parse';
-import type { UAInfo } from '../../src/types';
+import type { BrowserId, UAInfo } from '../../src/types';
 
 const chromeAndroid = parse(
     'Mozilla/5.0 (Linux; Android 16; Pixel 10 Pro) AppleWebKit/537.36 ' +
@@ -77,6 +76,33 @@ function assertEmptyQueryRejected(info: UAInfo): void {
 }
 void assertEmptyQueryRejected;
 
+// Compile-time contract. A typo, an unknown key beside a valid one, and a literal empty array are
+// rejected. Widened and dynamic queries still compile.
+function assertStrictQuery(info: UAInfo, widened: Query, ids: BrowserId[]): void {
+    // @ts-expect-error an unknown key beside a valid key
+    is(info, { browser: 'chrome', osx: 'android' });
+    // @ts-expect-error a lone typo key
+    is(info, { brwser: 'firefox' });
+    // @ts-expect-error an empty array literal never matches
+    is(info, { browser: [] });
+    // @ts-expect-error an empty array literal beside a valid key
+    is(info, { browser: 'chrome', os: [] });
+    // @ts-expect-error a wrong dimension id
+    is(info, { os: 'chrome' });
+
+    is(info, { browser: ['chrome'] as const });
+    is(info, widened);
+    is(info, { browser: ids });
+    if (is(info, { browser: ['chrome', 'edge'], os: 'windows' })) {
+        const name: 'chrome' | 'edge' = info.browser.name;
+        const os: 'windows' = info.os.name;
+        // @ts-expect-error the name is not narrowed to a single id
+        const only: 'chrome' = info.browser.name;
+        void [name, os, only];
+    }
+}
+void assertStrictQuery;
+
 describe('is', () => {
     it('matches every key of the query', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -86,6 +112,19 @@ describe('is', () => {
         expect(is(chromeAndroid, { browser: 'chrome-mobile', os: 'ios' })).toBe(false);
         expect(is(chromeAndroid, {} as Query)).toBe(true);
         expect(warn).toHaveBeenCalledWith(expect.stringContaining('empty query'));
+        warn.mockRestore();
+    });
+
+    it('returns false for a query that is not an object or is an array', () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        expect(is(chromeAndroid, 'chrome' as never)).toBe(false);
+        expect(is(chromeAndroid, null as never)).toBe(false);
+        expect(is(chromeAndroid, undefined as never)).toBe(false);
+        expect(is(chromeAndroid, 1 as never)).toBe(false);
+        expect(is(chromeAndroid, [] as never)).toBe(false);
+        expect(is(chromeAndroid, ['chrome'] as never)).toBe(false);
+        expect(warn).toHaveBeenCalledTimes(1);
+        expect(warn).toHaveBeenCalledWith(expect.stringContaining('must be an object'));
         warn.mockRestore();
     });
 
@@ -117,7 +156,7 @@ describe('is', () => {
     });
 
     it('keeps a tablet distinct from mobile', () => {
-        expect(is(ipad, { device: 'tablet', os: 'ipados', vendor: 'apple' })).toBe(true);
+        expect(is(ipad, { device: 'tablet', os: 'ios', vendor: 'apple' })).toBe(true);
         expect(is(ipad, { device: 'mobile' })).toBe(false);
     });
 });
@@ -163,19 +202,24 @@ describe('device helpers', () => {
         expect(isDesktop(chromeAndroid)).toBe(false);
     });
 
-    it('names iPadOS separately from the iPad model', () => {
-        expect(isIPadOS(ipad)).toBe(true);
-        expect(isIPadOS(chromeAndroid)).toBe(false);
-        expect(isIPadOS(parse('Discord/52.0 (iPad; iOS 14.4; Scale/2.00)'))).toBe(false);
-    });
-
-    it('names an iPad by OS or by model', () => {
+    it('names an iPad by its device model', () => {
+        const composed = parse(
+            'Mozilla/5.0 (iPad; CPU OS 17_1 like Mac OS X) AppleWebKit/605.1.15 ' +
+                '(KHTML, like Gecko) Version/17.1 Mobile/15E148 Safari/604.1',
+        );
+        expect(composed.os).toMatchObject({ name: 'ios', version: { full: '17.1' } });
+        expect(composed.device).toEqual({ type: 'tablet', vendor: 'apple', model: 'iPad' });
+        expect(is(composed, { os: 'ios' })).toBe(true);
+        expect(isIPad(composed)).toBe(true);
         expect(isIPad(ipad)).toBe(true);
         expect(isIPad(chromeAndroid)).toBe(false);
-        // An app string can name `iPad` without the `CPU OS` token, so the OS reads as `ios`.
-        const discordIPad = parse('Discord/52.0 (iPad; iOS 14.4; Scale/2.00)');
-        expect(discordIPad.os.name).toBe('ios');
-        expect(isIPad(discordIPad)).toBe(true);
+        const iphone = parse(
+            'Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 ' +
+                '(KHTML, like Gecko) Version/17.1 Mobile/15E148 Safari/604.1',
+        );
+        expect(isIPad(iphone)).toBe(false);
+        // An app string can name `iPad` without the `CPU OS` token.
+        expect(isIPad(parse('Discord/52.0 (iPad; iOS 14.4; Scale/2.00)'))).toBe(true);
     });
 
     it('narrows the device type', () => {
@@ -187,9 +231,9 @@ describe('device helpers', () => {
             const type: 'tablet' = ipad.device.type;
             void type;
         }
-        if (isIPadOS(ipad)) {
-            const os: 'ipados' = ipad.os.name;
-            void os;
+        if (isIPad(ipad)) {
+            const model: 'iPad' = ipad.device.model;
+            void model;
         }
         if (isDesktop(edgeWindows)) {
             const type: 'desktop' = edgeWindows.device.type;

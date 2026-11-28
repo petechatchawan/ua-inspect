@@ -4,13 +4,13 @@ The public API of `ua-inspect` 1.5 and later. For a task-oriented guide, read th
 
 ## Entry points
 
-| Import               | Exports                                                                                                                                                                   |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ua-inspect`         | `parse`, `is`, `atLeast`, `isBot`, `isMobile`, `isTablet`, `isDesktop`, `isIPad`, `isIPadOS`, `isInApp`, `isWebView`, `describe`, `label`, `labels`, and the result types |
-| `ua-inspect/check`   | `is`, `atLeast`, and the predicates, without `labels`                                                                                                                     |
-| `ua-inspect/server`  | `parseRequest`, `readHeader`, and the header types                                                                                                                        |
-| `ua-inspect/browser` | `detect`, `DetectOptions`, and `LiffAdapter`                                                                                                                              |
-| `ua-inspect/labels`  | `labels`, `label`, `describe`, and `LabelKind`                                                                                                                            |
+| Import               | Exports                                                                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ua-inspect`         | `parse`, `is`, `atLeast`, `isBot`, `isMobile`, `isTablet`, `isDesktop`, `isIPad`, `isInApp`, `isWebView`, `describe`, `label`, `labels`, and the result types |
+| `ua-inspect/check`   | `is`, `atLeast`, and the predicates, without `labels`                                                                                                         |
+| `ua-inspect/server`  | `parseRequest`, `readHeader`, and the header types                                                                                                            |
+| `ua-inspect/browser` | `detect`, `DetectOptions`, and `LiffAdapter`                                                                                                                  |
+| `ua-inspect/labels`  | `labels`, `label`, `describe`, and `LabelKind`                                                                                                                |
 
 ## Result
 
@@ -96,11 +96,11 @@ The result can combine three evidence sources: the User-Agent, Client Hints, and
 ```ts
 function is<Q extends Query>(
     info: UAInfo,
-    query: keyof Q extends never ? never : Q,
+    query: keyof Q extends never ? never : Q & Strict<Q>,
 ): info is UAInfo & Narrowed<Q>;
 ```
 
-Keys combine with AND. The values of one key combine with OR. An unknown id never matches. At runtime, an unknown query key is ignored and warns in Node.js development. A query widened to `Query` does not narrow fields that it does not name. An empty object literal is rejected at compile time. A key whose value is `undefined` matches everything and warns in development.
+Keys combine with AND. The values of one key combine with OR. An unknown id never matches. At runtime, an unknown query key is ignored and warns in Node.js development. A query widened to `Query` does not narrow fields that it does not name. TypeScript rejects an unknown key, a literal empty array such as `{ browser: [] }`, and an empty object literal. A query that is not an object, or is an array, returns `false`. A key whose value is `undefined` matches everything and warns in development.
 
 | Key           | Values                                                     |
 | ------------- | ---------------------------------------------------------- |
@@ -117,7 +117,7 @@ Keys combine with AND. The values of one key combine with OR. An unknown id neve
 | `contextType` | `ContextType`                                              |
 | `app`         | `AppId`                                                    |
 
-In Node.js development, `is()` warns once for an unknown key, once for an empty query, and once for a key whose value is `undefined`. The return value does not change, and production is silent.
+In Node.js development, `is()` warns once for an unknown key, once for an empty query, once for a key whose value is `undefined`, and once for a query that is not an object or is an array. The return value does not change, and production is silent.
 
 ### `atLeast(version, minimum)`
 
@@ -135,12 +135,11 @@ Compares segment by segment. Missing segments count as zero. A null version, a m
 | `isMobile(info)`  | `device.type` is `mobile`                          | `device.type`  |
 | `isTablet(info)`  | `device.type` is `tablet`                          | `device.type`  |
 | `isDesktop(info)` | `device.type` is `desktop`                         | `device.type`  |
-| `isIPad(info)`    | `os.name` is `ipados` or `device.model` is `iPad`  | no             |
-| `isIPadOS(info)`  | `os.name` is `ipados`                              | `os.name`      |
+| `isIPad(info)`    | `device.model` is `iPad`                           | `device.model` |
 | `isInApp(info)`   | `context.type` is `in-app-browser` or `mini-app`   | `context.type` |
 | `isWebView(info)` | `browser.mode` is `webview`                        | `browser.mode` |
 
-`isIPad` is not a type predicate because either the OS or the model can establish it. Use `isIPadOS` when you need `os.name` narrowed.
+An iPad reports `os.name: 'ios'`. `isIPad` narrows `device.model` to `'iPad'`.
 
 ## Display
 

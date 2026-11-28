@@ -3,7 +3,6 @@ import {
     describe,
     is,
     isBot,
-    isIPadOS,
     isInApp,
     isWebView,
     label,
@@ -29,7 +28,6 @@ const rawLabel: string = labels.browser[id];
 const version: Version | null = result.browser.version;
 const minor: number | null | undefined = version?.minor;
 const modern: boolean = atLeast(version, '130');
-const ipadOS: boolean = isIPadOS(result);
 const inApp: boolean = isInApp(result);
 const webView: boolean = isWebView(result);
 const summary: string = describe(result);
@@ -46,7 +44,6 @@ void [
     rawLabel,
     minor,
     modern,
-    ipadOS,
     inApp,
     webView,
     summary,

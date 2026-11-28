@@ -115,10 +115,10 @@ function readStandalonePWA(navigatorValue: NavigatorLike): boolean | null {
     }
 }
 
-// iPadOS 13+ Safari requests the desktop site, so the User-Agent is a Macintosh string. Safari
-// sends no Client Hints, so the only remaining evidence is the runtime: a Mac-like platform that
-// reports more than one touch point is an iPad. A real Mac reports zero. A missing value is null,
-// never a guess.
+// An iPad is iOS. iPadOS 13+ Safari requests the desktop site, so the User-Agent is a Macintosh
+// string. Safari sends no Client Hints, so the only remaining evidence is the runtime: a Mac-like
+// platform that reports more than one touch point is an iPad. A real Mac reports zero. A missing
+// value is null, never a guess.
 function readTouchMac(navigatorValue: NavigatorLike): boolean | null {
     const { platform, maxTouchPoints } = navigatorValue;
     if (typeof platform !== 'string' || typeof maxTouchPoints !== 'number') return null;

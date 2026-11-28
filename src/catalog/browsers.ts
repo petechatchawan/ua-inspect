@@ -58,7 +58,7 @@ const rows = {
         brands: ['Brave'],
         match: [
             'Brave',
-            { product: 'Brave', os: osIn('ios', 'ipados'), versionOptional: true, family: null },
+            { product: 'Brave', os: osIn('ios'), versionOptional: true, family: null },
         ],
     },
     chrome: {
@@ -89,7 +89,7 @@ const rows = {
                 fallback: true,
             },
             { product: 'CrMo', os: osIn('android'), with: ['mobile'], fallback: true },
-            { product: 'CriOS', os: osIn('ios', 'ipados') },
+            { product: 'CriOS', os: osIn('ios') },
         ],
     },
     chromium: {
@@ -156,10 +156,7 @@ const rows = {
         engine: 'gecko',
         brands: [],
         beats: ['firefox'],
-        match: [
-            'FxiOS',
-            { product: 'Firefox', os: osIn('android', 'ios', 'ipados'), with: ['mobile'] },
-        ],
+        match: ['FxiOS', { product: 'Firefox', os: osIn('android', 'ios'), with: ['mobile'] }],
     },
     'huawei-browser': {
         label: 'Huawei Browser',
@@ -263,7 +260,7 @@ const rows = {
             {
                 product: 'Version',
                 with: ['Safari'],
-                os: osIn('ios', 'ipados', 'macos', 'windows'),
+                os: osIn('ios', 'macos', 'windows'),
                 fallback: true,
             },
             {
@@ -276,8 +273,8 @@ const rows = {
             },
         ],
     },
-    // Safari on iOS and iPadOS is the mobile build; macOS stays `safari`. Both rows are fallbacks,
-    // so a specific product such as Edge on iOS still wins.
+    // Safari on iOS, which covers iPhone and iPad, is the mobile build; macOS stays `safari`.
+    // Both rows are fallbacks, so a specific product such as Edge on iOS still wins.
     'safari-mobile': {
         label: 'Safari Mobile',
         family: 'safari',
@@ -285,11 +282,11 @@ const rows = {
         brands: [],
         beats: ['safari'],
         match: [
-            { product: 'Version', with: ['Safari'], os: osIn('ios', 'ipados'), fallback: true },
+            { product: 'Version', with: ['Safari'], os: osIn('ios'), fallback: true },
             {
                 product: 'Safari',
                 with: ['mobile'],
-                os: osIn('ios', 'ipados'),
+                os: osIn('ios'),
                 without: ['chrome', 'chromium', 'crios'],
                 versionFrom: 'Version',
                 versionOptional: true,

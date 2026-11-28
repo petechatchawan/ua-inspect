@@ -7,7 +7,7 @@ Install with `npm install ua-inspect`.
 ## Imports
 
 ```ts
-import { atLeast, describe, is, isBot, isDesktop, isIPad, isIPadOS, isInApp, isMobile, isTablet, isWebView, label, labels, parse } from 'ua-inspect';
+import { atLeast, describe, is, isBot, isDesktop, isIPad, isInApp, isMobile, isTablet, isWebView, label, labels, parse } from 'ua-inspect';
 import { parseRequest } from 'ua-inspect/server';
 import { detect } from 'ua-inspect/browser';
 ```
@@ -39,7 +39,7 @@ interface UAInfo {
 
 - Every unknown value is `null`. There is no `"unknown"` sentinel.
 - `Version` is `{ full, major, minor, patch, toString() }`. A copy through JSON or `structuredClone` has no `toString()`, so read `full`. Use `atLeast(version, '130')` for a floor, or read `major`.
-- `isIPad` covers the iPadOS id or the `iPad` model. `isIPadOS` narrows `os.name` to `'ipados'`.
+- An iPad reports `os.name: 'ios'`. `isIPad` narrows `device.model` to `'iPad'`.
 - Ids are lowercase strings. `labels` maps an id to display text.
 - `parse()` never throws. `detect()` throws outside a browser window or worker.
 - `parseRequest()` returns the empty result for a null or non-object input. `atLeast()` returns false for a value that is not a `Version`.
@@ -85,12 +85,11 @@ if (isWebView(info)) { /* browser.mode is webview */ }
 ## Pitfalls
 
 1. `is(info, { browser: 'chrome' })` is false on a phone. Use `chrome-mobile` or `family: 'chromium'`.
-2. `is(info, { os: 'ios' })` is false on an iPad. Use `['ios', 'ipados']` or `isIPad(info)`.
-3. `info.browser.version > 120` is false. `Version` is an object. Use `atLeast()`.
-4. `labels.browser[info.browser.name]` is `undefined` when no browser is known. Guard the id.
-5. `parse(request)` returns all-null fields. Use `parseRequest(request)`.
-6. `detect()` throws during SSR. Use `parse()` or `parseRequest()`.
-7. `is(info, {})` is always true in JavaScript, and the literal no longer compiles in TypeScript. A misspelled key is ignored, and a key whose value is `undefined` does not filter. Name real keys. Development builds warn.
+2. `info.browser.version > 120` is false. `Version` is an object. Use `atLeast()`.
+3. `labels.browser[info.browser.name]` is `undefined` when no browser is known. Guard the id.
+4. `parse(request)` returns all-null fields. Use `parseRequest(request)`.
+5. `detect()` throws during SSR. Use `parse()` or `parseRequest()`.
+6. `is(info, {})` is always true in JavaScript, and TypeScript rejects it, an unknown key, and a literal empty array. A query that is not an object, or is an array, returns false. A misspelled key is ignored, and a key whose value is `undefined` does not filter. Name real keys. Development builds warn.
 
 ## Links
 

@@ -70,22 +70,15 @@ const rows = {
     },
     ios: {
         label: 'iOS',
-        platforms: ['iOS'],
+        // `iPadOS` is the platform hint an iPad sends. It resolves to `ios`.
+        platforms: ['iOS', 'iPadOS'],
         // Some app User-Agents carry no `CPU iPhone OS` token and only name `iOS` in their own suffix.
+        // An iPad sends `CPU OS`, with no `iPhone`.
         match: [
             { words: 'cpu iphone os' },
+            { words: 'cpu os', with: ['ipad'] },
             { words: 'iphone os' },
             { words: 'ios', versionOptional: true, fallback: true },
-        ],
-    },
-    ipados: {
-        label: 'iPadOS',
-        platforms: ['iPadOS'],
-        beats: ['ios'],
-        match: [
-            { words: 'cpu os', with: ['ipad'] },
-            { words: 'cpu iphone os', with: ['ipad'] },
-            { words: 'iphone os', with: ['ipad'] },
         ],
     },
     kaios: { label: 'KaiOS', platforms: [], match: [{ words: 'kaios' }] },
@@ -162,7 +155,7 @@ const rows = {
     'windows-phone': {
         label: 'Windows Phone',
         platforms: [],
-        beats: ['android', 'ios', 'ipados', 'linux', 'macos', 'windows'],
+        beats: ['android', 'ios', 'linux', 'macos', 'windows'],
         match: [
             { words: 'windows phone os', versionOptional: true },
             { words: 'windows phone', versionOptional: true },

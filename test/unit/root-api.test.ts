@@ -26,7 +26,6 @@ describe('ua-inspect package root', () => {
                 'isBot',
                 'isDesktop',
                 'isIPad',
-                'isIPadOS',
                 'isInApp',
                 'isMobile',
                 'isTablet',
@@ -39,7 +38,6 @@ describe('ua-inspect package root', () => {
         expect(root.atLeast).toBe(check.atLeast);
         expect(root.describe).toBe(describeInfo);
         expect(root.label).toBe(label);
-        expect(root.isIPadOS).toBe(check.isIPadOS);
         expect(root.isInApp).toBe(check.isInApp);
         expect(root.isWebView).toBe(check.isWebView);
         expect(root.is).toBe(check.is);
@@ -54,7 +52,6 @@ describe('ua-inspect package root', () => {
             'isBot',
             'isDesktop',
             'isIPad',
-            'isIPadOS',
             'isInApp',
             'isMobile',
             'isTablet',

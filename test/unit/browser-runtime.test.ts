@@ -252,7 +252,7 @@ describe('detect', () => {
 
         const result = await detect();
         expect(result.os).toEqual({
-            name: 'ipados',
+            name: 'ios',
             version: { full: '18.7', major: 18, minor: 7, patch: null },
         });
         expect(result.device).toEqual({ type: 'tablet', vendor: 'apple', model: 'iPad' });

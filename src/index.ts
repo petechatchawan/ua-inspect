@@ -5,7 +5,6 @@ export {
     isBot,
     isDesktop,
     isIPad,
-    isIPadOS,
     isInApp,
     isMobile,
     isTablet,

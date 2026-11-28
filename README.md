@@ -280,36 +280,46 @@ The parser does not invent a family to fill a field. A Chromium fork that has no
 
 Android WebView is `browser.mode === 'webview'`, not a separate browser.
 
-Chrome on a phone is `chrome-mobile`, and Safari on iOS or iPadOS is `safari-mobile`. Desktop and tablet builds stay `chrome` and `safari`. A phone build carries the `Mobile` token; both rows are fallbacks, so a specific product such as Samsung Internet or a specific fork still wins. Firefox on Android, iOS or iPadOS is `firefox-mobile`.
-
-#### Migrating from 1.0 ids
-
-1.1.0 split phone builds into their own ids. These strings now report a different `browser.name`:
-
-| 1.0 result                                     | 1.1 result       |
-| ---------------------------------------------- | ---------------- |
-| `chrome` on Android, HarmonyOS, iOS, or iPadOS | `chrome-mobile`  |
-| `safari` on iOS or iPadOS                      | `safari-mobile`  |
-| `firefox` on Android, iOS, or iPadOS           | `firefox-mobile` |
-
-`is(info, { browser: 'chrome' })` no longer matches a phone. Use `chrome-mobile`, both ids, or `family: 'chromium'`. Removing or renaming an id is a major release. See [CONTRIBUTING.md](https://github.com/petechatchawan/ua-inspect/blob/master/CONTRIBUTING.md) for the policy.
+Chrome on a phone is `chrome-mobile`, and Safari on iOS is `safari-mobile`. Desktop and tablet builds stay `chrome` and `safari`. A phone build carries the `Mobile` token; both rows are fallbacks, so a specific product such as Samsung Internet or a specific fork still wins. Firefox on Android or iOS is `firefox-mobile`.
 
 Known host-app metadata is ignored for the app that owns it. A TikTok Android WebView reports `chrome-mobile` with the Chrome build, and Discord desktop reports the Chromium host as `chrome`. The same products in a string with no known context still suppress a fallback browser identity.
 
 The stock Android browser is `android-browser`. It is the only client that sends a `Version/` token on Android with no Chrome token. Android 4.4 rebuilt it on Chromium, so those builds carry `Chrome/` and stay `chrome-mobile`, which a modern in-app WebView also reports.
 
+#### Migrating from 1.0 ids
+
+1.1.0 split phone builds into their own ids. These strings now report a different `browser.name`:
+
+| 1.0 result                             | 1.1 result       |
+| -------------------------------------- | ---------------- |
+| `chrome` on Android, HarmonyOS, or iOS | `chrome-mobile`  |
+| `safari` on iOS                        | `safari-mobile`  |
+| `firefox` on Android or iOS            | `firefox-mobile` |
+
+`is(info, { browser: 'chrome' })` no longer matches a phone. Use `chrome-mobile`, both ids, or `family: 'chromium'`. Removing or renaming an id is a major release. See [CONTRIBUTING.md](https://github.com/petechatchawan/ua-inspect/blob/master/CONTRIBUTING.md) for the policy.
+
+#### Migrating to 2.0
+
+2.0.0 reports an iPad as `ios` and removes the `ipados` id and `isIPadOS`:
+
+| 1.x                                   | 2.0                                                    |
+| ------------------------------------- | ------------------------------------------------------ |
+| `os: 'ipados'`                        | `os: 'ios'` plus `device: 'tablet'`, or `isIPad(info)` |
+| `isIPadOS(info)`                      | `isIPad(info)`                                         |
+| `is(info, { os: ['ios', 'ipados'] })` | `is(info, { os: 'ios' })`                              |
+
 ### Supported dimensions
 
-| Dimension          | Count | Ids                                                                                                                                                                                                                         |
-| ------------------ | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Browser            | 33    | the table above                                                                                                                                                                                                             |
-| Rendering engine   | 5     | `blink`, `edgehtml`, `gecko`, `presto`, `webkit`                                                                                                                                                                            |
-| Operating system   | 20    | `android`, `ios`, `ipados`, `windows`, `macos`, `linux`, `chromeos`, `harmonyos`, `openharmony`, `fuchsia`, `tizen`, `kaios`, `blackberry`, `symbian`, `webos`, `windows-phone`, `firefox-os`, `steamos`, `tvos`, `watchos` |
-| Device type        | 8     | `desktop`, `mobile`, `tablet`, `smart-tv`, `console`, `wearable`, `xr`, `embedded`                                                                                                                                          |
-| In-app context     | 9     | `line`, `facebook`, `instagram`, `tiktok`, `tiktok-lite`, `twitter`, `discord`, `messenger`, `wechat`                                                                                                                       |
-| Non-browser client | 31    | `labels.client`                                                                                                                                                                                                             |
-| CPU architecture   | 8     | `x86`, `x86_64`, `arm`, `arm64`, `mips`, `powerpc`, `sparc`, `riscv`                                                                                                                                                        |
-| Device vendor      | 22    | `labels.vendor`                                                                                                                                                                                                             |
+| Dimension          | Count | Ids                                                                                                                                                                                                               |
+| ------------------ | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Browser            | 33    | the table above                                                                                                                                                                                                   |
+| Rendering engine   | 5     | `blink`, `edgehtml`, `gecko`, `presto`, `webkit`                                                                                                                                                                  |
+| Operating system   | 19    | `android`, `ios`, `windows`, `macos`, `linux`, `chromeos`, `harmonyos`, `openharmony`, `fuchsia`, `tizen`, `kaios`, `blackberry`, `symbian`, `webos`, `windows-phone`, `firefox-os`, `steamos`, `tvos`, `watchos` |
+| Device type        | 8     | `desktop`, `mobile`, `tablet`, `smart-tv`, `console`, `wearable`, `xr`, `embedded`                                                                                                                                |
+| In-app context     | 9     | `line`, `facebook`, `instagram`, `tiktok`, `tiktok-lite`, `twitter`, `discord`, `messenger`, `wechat`                                                                                                             |
+| Non-browser client | 31    | `labels.client`                                                                                                                                                                                                   |
+| CPU architecture   | 8     | `x86`, `x86_64`, `arm`, `arm64`, `mips`, `powerpc`, `sparc`, `riscv`                                                                                                                                              |
+| Device vendor      | 22    | `labels.vendor`                                                                                                                                                                                                   |
 
 `labels` maps every id to display text.
 
@@ -339,24 +349,25 @@ if (is(info, { browser: 'chrome' })) {
 is(info, { browser: 'chrom' });    // error
 is(info, { browser: 'android' });  // error: an OS id is not a browser id
 is(info, { vendor: 'Samsung' });   // error: vendor ids are lowercase
+is(info, { browser: 'chrome', brwser: 'edge' }); // error: unknown key
+is(info, { browser: [] });         // error: an empty array never matches
 ```
 
 An unknown id never matches. At runtime, an unknown query key is ignored and warns in development. `device: 'tablet'` is exact, so a tablet is not `mobile`.
 
 The device helpers read `device.type` directly and narrow it. `isMobile`, `isTablet` and
-`isDesktop` match one type each. `isIPadOS` narrows `os.name` to `ipados`, and `isIPad` is
-true when the OS is iPadOS or the device model is `iPad`:
+`isDesktop` match one type each. `isIPad` narrows `device.model` to `'iPad'`. An iPad reports
+`os.name: 'ios'`:
 
 ```ts
-import { isIPad, isIPadOS, isMobile } from 'ua-inspect/check';
+import { isIPad, isMobile } from 'ua-inspect/check';
 
 if (isMobile(info)) {
   info.device.type; // narrowed to 'mobile'
 }
-if (isIPadOS(info)) {
-  info.os.name; // narrowed to 'ipados'
+if (isIPad(info)) {
+  info.device.model; // narrowed to 'iPad'
 }
-if (isIPad(info)) { /* an iPad the evidence actually names */ }
 ```
 
 `isIPad` only reports what the evidence names. An iPad in desktop mode sends a Macintosh
@@ -407,7 +418,7 @@ Find the goal on the left, copy the query on the right:
 | Inside a specific app            | `is(info, { context: 'line' })`                              |
 | LINE or LIFF                     | `is(info, { app: 'line' })`                                  |
 | Proven LIFF (needs `detect`)     | `is(info, { context: 'liff' })`                              |
-| Apple touch device               | `is(info, { os: ['ios', 'ipados'] })`                        |
+| Apple touch device               | `is(info, { os: 'ios' })`                                    |
 | Apple desktop only               | `is(info, { os: 'macos', device: 'desktop' })`               |
 | Block indexers, allow assistants | `is(info, { clientType: ['bot', 'crawler', 'ai-crawler'] })` |
 | Headless automation              | `is(info, { mode: 'headless' })`                             |
@@ -441,8 +452,8 @@ if (is(info, { context: 'line' })) { /* LINE in-app browser */ }
 if (is(info, { app: 'line' })) { /* LINE in-app browser or LIFF */ }
 if (is(info, { context: 'tiktok' })) { /* TikTok in-app browser */ }
 
-// iOS or iPadOS, whichever browser or WebView hosts the page.
-if (is(info, { os: ['ios', 'ipados'] })) { /* Apple touch device */ }
+// iOS covers iPhone and iPad, whichever browser or WebView hosts the page.
+if (is(info, { os: 'ios' })) { /* Apple touch device */ }
 
 // Apple desktop only: macOS, not an iPhone, not an iPad.
 if (is(info, { os: 'macos', device: 'desktop' })) { /* ... */ }
@@ -482,7 +493,6 @@ A value that is not a `Version` returns `false`.
 | Mistake                                      | What happens                                                           | Do this                                                 |
 | -------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------- |
 | `is(info, { browser: 'chrome' })` on a phone | `false` since 1.1.0                                                    | `chrome-mobile`, both ids, or `family: 'chromium'`      |
-| `is(info, { os: 'ios' })` on an iPad         | `false`, because iPadOS is its own id                                  | `['ios', 'ipados']` or `isIPad(info)`                   |
 | `is(info, {})`                               | Always `true` in JavaScript; the TypeScript literal no longer compiles | Name at least one key                                   |
 | `is(info, { browser: 'Chrome' })`            | Always `false`                                                         | Ids are lowercase                                       |
 | `is(info, { brower: 'chrome' })`             | `true`, and a development warning since 1.2                            | Fix the key. TypeScript rejects it on an object literal |
@@ -591,7 +601,7 @@ Check that the header source is a `Request`, a `Headers` object, or a plain reco
 
 ### `is()` matches everything or nothing
 
-An empty query is always true in JavaScript, and the literal no longer compiles in TypeScript. A misspelled key is ignored, and a key whose value is `undefined` does not filter. Development builds warn once for each case. In production, add a test with a known `UAInfo` and a literal query.
+TypeScript rejects an unknown key, a literal empty array, and an empty query. In JavaScript, an empty query is always true. A misspelled key is ignored, and a key whose value is `undefined` does not filter. A query that is not an object, or is an array, returns `false`. Development builds warn once for each case. In production, add a test with a known `UAInfo` and a literal query.
 
 ## CommonJS
 

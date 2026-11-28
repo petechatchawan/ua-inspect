@@ -3,7 +3,6 @@ import {
     describe,
     is,
     isBot,
-    isIPadOS,
     isInApp,
     isWebView,
     label,
@@ -26,7 +25,6 @@ const query: Query = { browser: 'chrome' };
 const matched: boolean = is(info, { browser: 'chrome' });
 const bot: boolean = isBot(info);
 const modern: boolean = atLeast(browserVersion, '130');
-const ipadOS: boolean = isIPadOS(info);
 const inApp: boolean = isInApp(info);
 const webView: boolean = isWebView(info);
 const summary: string = describe(info);
@@ -43,7 +41,6 @@ void [
     matched,
     bot,
     modern,
-    ipadOS,
     inApp,
     webView,
     summary,

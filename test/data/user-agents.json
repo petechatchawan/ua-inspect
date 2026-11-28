@@ -953,7 +953,7 @@
                 }
             },
             "os": {
-                "name": "ipados",
+                "name": "ios",
                 "version": {
                     "full": "26.7.1",
                     "major": 26,

@@ -15,7 +15,7 @@ Tier 1 shipped. The counts below are the catalog today.
 | Dimension         | Now | Tier 2 left | After tier 2 |
 | ----------------- | --- | ----------- | ------------ |
 | Browsers          | 33  | 8           | 41           |
-| Operating systems | 20  | 4           | 24           |
+| Operating systems | 19  | 4           | 23           |
 | Device vendors    | 22  | 5           | 27           |
 | In-app contexts   | 9   | 1           | 10           |
 
@@ -33,9 +33,9 @@ behaviour that matters (see section 6); they are not a coverage score.
 `whale`, `yandex-browser`
 
 `chrome-mobile`, `firefox-mobile` and `safari-mobile` are form-factor variants, not separate
-products. A phone build carries the `Mobile` token: Chrome on Android, HarmonyOS, iOS or iPadOS
-reports `chrome-mobile`, Safari on iOS or iPadOS reports `safari-mobile`, and the desktop and tablet builds
-keep `chrome` and `safari`. Firefox on Android, iOS or iPadOS reports `firefox-mobile`; the
+products. A phone build carries the `Mobile` token: Chrome on Android, HarmonyOS, iOS (iPhone or iPad)
+reports `chrome-mobile`, Safari on iOS reports `safari-mobile`, and the desktop and tablet builds
+keep `chrome` and `safari`. Firefox on Android or iOS reports `firefox-mobile`; the
 `FxiOS/` token names that build on its own.
 
 `opera-mobi` and `opera-tablet` are the Presto-era mobile and tablet builds, reported separately from
@@ -107,10 +107,10 @@ unknown string with the same products still reports no browser.
 
 ## 2. Operating systems
 
-### Have (20)
+### Have (19)
 
-`android`, `blackberry`, `chromeos`, `firefox-os`, `fuchsia`, `harmonyos`, `ios`, `ipados`,
-`kaios`, `linux`, `macos`, `openharmony`, `steamos`, `symbian`, `tizen`, `tvos`, `watchos`,
+`android`, `blackberry`, `chromeos`, `firefox-os`, `fuchsia`, `harmonyos`, `ios`, `kaios`,
+`linux`, `macos`, `openharmony`, `steamos`, `symbian`, `tizen`, `tvos`, `watchos`,
 `webos`, `windows`, `windows-phone`
 
 ### Tier 1 — shipped (10)
@@ -237,11 +237,11 @@ path, whether the exception lives in code or in a catalog field.
 | Context `ignores`                    | `contextIgnores`                          | A context row lists the products its host app adds, so the drop above skips them.                                                                                 |
 | Old WebView mode                     | `isWebViewUserAgent`                      | A `wv` part is present, or `Version/4.0` appears before the first `Chrome/` product.                                                                              |
 | Blink epoch                          | `resolveBrowser`                          | The picked id is `chrome`, `chrome-mobile`, or `chromium` and its version is below `CHROME_BLINK_EPOCH` (28), so the engine becomes `webkit`.                     |
-| Frozen iOS and iPadOS version        | `unfrozenIOSVersion`                      | The platform version is 18 or 19 and a top-level `Version/` reports 26 or later, so the `Version/` value replaces it.                                             |
+| Frozen iOS version                   | `unfrozenIOSVersion`                      | The platform version is 18 or 19 and a top-level `Version/` reports 26 or later, so the `Version/` value replaces it.                                             |
 | CPU hint compatibility               | `resolveCPU`                              | The hint names the same architecture without a bitness, or it names `arm` or `x86` while the User-Agent names `arm64` or `x86_64`, so the User-Agent value stays. |
 | Lone bitness                         | `resolveCPU`                              | Client Hints report a bitness without an architecture, so the field is ignored.                                                                                   |
 | LIFF and PWA overlay                 | `resolveContext`                          | Runtime evidence reports `liffInClient`, or `standalonePWA` with no matched context, so the context is replaced.                                                  |
-| iPad from a Macintosh string         | `resolve`                                 | Runtime evidence reports `touchMac` and the User-Agent reads `macos`, so the result becomes `ipados` with an `iPad` tablet.                                       |
+| iPad from a Macintosh string         | `resolve`                                 | Runtime evidence reports `touchMac` and the User-Agent reads `macos`, so the result becomes `ios` with an `iPad` tablet.                                          |
 | Windows version scale (catalog data) | `scaleVersion`                            | An OS row carries a `scale` table or hint function, and the reported version is rewritten through it.                                                             |
 
 Try a catalog row field first. If code is required, add one named function with a test and a row in
