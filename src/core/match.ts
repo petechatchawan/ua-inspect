@@ -157,11 +157,10 @@ export function compileMatcher<K extends string, X = unknown>(
                       ? versionRaw
                       : null;
                 const version = readVersion(raw);
-                if (
-                    version === null &&
-                    !(optionalByDefault ? !signal.versionRequired : signal.versionOptional)
-                )
-                    return;
+                const keepsWithoutVersion = optionalByDefault
+                    ? signal.versionRequired === undefined
+                    : signal.versionOptional !== undefined;
+                if (version === null && !keepsWithoutVersion) return;
                 found.push({
                     id,
                     source: 'ua',
