@@ -25,7 +25,9 @@ const NOT_A_MODEL: ReadonlySet<string> = new Set([
 ]);
 const NOT_A_MODEL_PREFIXES: readonly string[] = ['rv:', 'hmscore', 'android'];
 
-const DEVICE_MATCHER = compileMatcher<DeviceType, DeviceSignal>(DEVICE_TYPES);
+const DEVICE_MATCHER = compileMatcher<DeviceType, DeviceSignal>(DEVICE_TYPES, {
+    versionDefault: 'optional',
+});
 
 interface ModelMatch {
     readonly vendor: VendorId;

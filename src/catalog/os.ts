@@ -22,24 +22,17 @@ const rows = {
     android: {
         label: 'Android',
         platforms: ['Android'],
-        match: [
-            { words: 'android', versionOptional: true },
-            { words: 'android-*', versionOptional: true },
-        ],
+        match: [{ words: 'android' }, { words: 'android-*' }],
     },
     blackberry: {
         label: 'BlackBerry OS',
         platforms: [],
-        match: [
-            { words: 'bb10', versionOptional: true },
-            { words: 'blackberry', versionOptional: true },
-            { words: 'rim tablet os', versionOptional: true },
-        ],
+        match: [{ words: 'bb10' }, { words: 'blackberry' }, { words: 'rim tablet os' }],
     },
     chromeos: {
         label: 'ChromeOS',
         platforms: ['Chrome OS', 'ChromeOS'],
-        match: [{ words: 'cros', skip: 1 }],
+        match: [{ words: 'cros', skip: 1, versionRequired: true }],
     },
     'firefox-os': {
         label: 'Firefox OS',
@@ -47,26 +40,25 @@ const rows = {
         // A Firefox OS phone is `(Mobile; rv:14.0)` with no platform word at all, so the gate is the
         // absence of every other platform token, not the presence of one.
         match: [
-            { words: 'firefox os', versionOptional: true },
+            { words: 'firefox os' },
             {
                 words: 'mobile',
                 with: ['firefox'],
                 without: ['android', 'linux', 'windows', 'macintosh', 'kaios'],
                 versionFrom: 'rv',
-                versionOptional: true,
             },
         ],
     },
     fuchsia: {
         label: 'Fuchsia',
         platforms: [],
-        match: [{ words: 'fuchsia', versionOptional: true }],
+        match: [{ words: 'fuchsia' }],
     },
     harmonyos: {
         label: 'HarmonyOS',
         platforms: [],
         beats: ['android'],
-        match: [{ words: 'harmonyos', versionOptional: true }],
+        match: [{ words: 'harmonyos' }],
     },
     ios: {
         label: 'iOS',
@@ -75,69 +67,75 @@ const rows = {
         // Some app User-Agents carry no `CPU iPhone OS` token and only name `iOS` in their own suffix.
         // An iPad sends `CPU OS`, with no `iPhone`.
         match: [
-            { words: 'cpu iphone os' },
-            { words: 'cpu os', with: ['ipad'] },
-            { words: 'iphone os' },
-            { words: 'ios', versionOptional: true, fallback: true },
+            { words: 'cpu iphone os', versionRequired: true },
+            { words: 'cpu os', with: ['ipad'], versionRequired: true },
+            { words: 'iphone os', versionRequired: true },
+            { words: 'ios', fallback: true },
         ],
     },
-    kaios: { label: 'KaiOS', platforms: [], match: [{ words: 'kaios' }] },
+    kaios: { label: 'KaiOS', platforms: [], match: [{ words: 'kaios', versionRequired: true }] },
     linux: {
         label: 'Linux',
         platforms: ['Linux'],
-        match: [{ words: 'linux', versionOptional: true, fallback: true }],
+        match: [{ words: 'linux', fallback: true }],
     },
     macos: {
         label: 'macOS',
         platforms: ['macOS'],
         // `PPC Mac OS X` carries no release token, and an app string can put a non-version word next.
         // An iOS string also names `Mac OS X`, so the phone tokens keep it out of this row.
-        match: [{ words: 'mac os x', versionOptional: true, without: ['iphone', 'ipad'] }],
+        match: [{ words: 'mac os x', without: ['iphone', 'ipad'] }],
     },
     openharmony: {
         label: 'OpenHarmony',
         platforms: [],
         // HarmonyOS NEXT User-Agents carry `Windows NT` or `Android` beside `OpenHarmony`.
         beats: ['android', 'harmonyos', 'linux', 'windows'],
-        match: [{ words: 'openharmony', versionOptional: true }],
+        match: [{ words: 'openharmony' }],
     },
     steamos: {
         label: 'SteamOS',
         platforms: [],
         beats: ['linux'],
-        match: [
-            { words: 'steamdeck', versionOptional: true },
-            { words: 'steam', with: ['valve'], versionOptional: true },
-        ],
+        match: [{ words: 'steamdeck' }, { words: 'steam', with: ['valve'] }],
     },
     symbian: {
         label: 'Symbian',
         platforms: [],
         match: [
-            { product: 'SymbianOS' },
-            { words: 'symbian', versionOptional: true },
-            { product: 'Series60' },
-            { words: 'series60', versionOptional: true },
+            { product: 'SymbianOS', versionRequired: true },
+            { words: 'symbian' },
+            { product: 'Series60', versionRequired: true },
+            { words: 'series60' },
         ],
     },
-    tizen: { label: 'Tizen', platforms: [], match: [{ words: 'tizen' }] },
+    tizen: { label: 'Tizen', platforms: [], match: [{ words: 'tizen', versionRequired: true }] },
     tvos: {
         label: 'tvOS',
         platforms: [],
-        match: ['AppleTV', { words: 'appletv', versionOptional: true }],
+        match: [{ product: 'AppleTV', versionRequired: true }, { words: 'appletv' }],
     },
-    watchos: { label: 'watchOS', platforms: [], match: ['watchOS'] },
+    watchos: {
+        label: 'watchOS',
+        platforms: [],
+        match: [{ product: 'watchOS', versionRequired: true }],
+    },
     webos: {
         label: 'webOS',
         platforms: [],
         beats: ['linux'],
-        match: ['webOS', 'hpwOS', 'web0S', { words: 'webos', versionOptional: true }],
+        match: [
+            { product: 'webOS', versionRequired: true },
+            { product: 'hpwOS', versionRequired: true },
+            { product: 'web0S', versionRequired: true },
+            { words: 'webos' },
+        ],
     },
     windows: {
         label: 'Windows',
         platforms: ['Windows'],
         beats: ['android', 'linux'],
-        match: [{ words: 'windows nt' }],
+        match: [{ words: 'windows nt', versionRequired: true }],
         scale: {
             ua: {
                 '10.0': '10',
@@ -157,11 +155,11 @@ const rows = {
         platforms: [],
         beats: ['android', 'ios', 'linux', 'macos', 'windows'],
         match: [
-            { words: 'windows phone os', versionOptional: true },
-            { words: 'windows phone', versionOptional: true },
-            { words: 'xblwp7', versionOptional: true },
-            { words: 'zunewp7', versionOptional: true },
-            { words: 'iemobile', versionOptional: true },
+            { words: 'windows phone os' },
+            { words: 'windows phone' },
+            { words: 'xblwp7' },
+            { words: 'zunewp7' },
+            { words: 'iemobile' },
         ],
     },
 } as const satisfies Readonly<Record<string, OSRow>>;
