@@ -117,6 +117,21 @@ describe('matcher', () => {
                 a: { match: [{ product: 'A', versionFrom: 'x', versionPrefer: 'y' }] },
             }),
         ).toThrow('both versionFrom and versionPrefer');
+        expect(() =>
+            compileMatcher<'a', unknown>({
+                a: { match: [{ product: 'A', versionOptional: true, versionRequired: true }] },
+            }),
+        ).toThrow('both versionOptional and versionRequired');
+    });
+
+    it('reads the version requirement from the catalog default', () => {
+        const rows = { a: { match: ['A', { product: 'B', versionRequired: true as const }] } };
+        const required = compileMatcher<'a', unknown>(rows);
+        const optional = compileMatcher<'a', unknown>(rows, { versionDefault: 'optional' });
+        expect(required.find(scan('A B/1'), null)).toHaveLength(1);
+        expect(optional.find(scan('A B/1'), null)).toHaveLength(2);
+        expect(required.find(scan('A B'), null)).toHaveLength(0);
+        expect(optional.find(scan('A B'), null)).toHaveLength(1);
     });
 });
 

@@ -19,7 +19,10 @@ export type Signal<X = unknown> = {
     readonly versionFrom?: string;
     /** Like `versionFrom`, but a missing source keeps the token's own version instead of failing. */
     readonly versionPrefer?: string;
+    /** Keep this signal when it carries no version. The default for a catalog that compiles with `required`. */
     readonly versionOptional?: true;
+    /** Drop this signal when it carries no version. The default for a catalog that compiles with `optional`. */
+    readonly versionRequired?: true;
     readonly fallback?: true;
 } & X;
 
@@ -49,9 +52,16 @@ function normalize<X>(match: Match<X>): Signal<X> {
     return typeof match === 'string' ? ({ product: match } as Signal<X>) : match;
 }
 
+export interface MatcherOptions {
+    /** Whether a signal with no version is kept unless it says otherwise. Defaults to `required`. */
+    readonly versionDefault?: 'required' | 'optional';
+}
+
 export function compileMatcher<K extends string, X = unknown>(
     rows: Readonly<Record<K, RowSpec<string, X>>>,
+    options: MatcherOptions = {},
 ): Matcher<K, X> {
+    const optionalByDefault = options.versionDefault === 'optional';
     type Entry = { readonly id: K; readonly signal: Signal<X> };
     type PrefixEntry = Entry & { readonly prefix: string };
     const index = new Map<string, Entry[]>();
@@ -76,6 +86,8 @@ export function compileMatcher<K extends string, X = unknown>(
                 throw new Error(`Row ${id} sets productIs without a product.`);
             if (signal.versionFrom !== undefined && signal.versionPrefer !== undefined)
                 throw new Error(`Row ${id} sets both versionFrom and versionPrefer.`);
+            if (signal.versionOptional !== undefined && signal.versionRequired !== undefined)
+                throw new Error(`Row ${id} sets both versionOptional and versionRequired.`);
             if (signal.words === undefined) {
                 const entries = index.get(key);
                 if (entries) entries.push({ id, signal });
@@ -145,7 +157,10 @@ export function compileMatcher<K extends string, X = unknown>(
                       ? versionRaw
                       : null;
                 const version = readVersion(raw);
-                if (version === null && !signal.versionOptional) return;
+                const keepsWithoutVersion = optionalByDefault
+                    ? signal.versionRequired === undefined
+                    : signal.versionOptional !== undefined;
+                if (version === null && !keepsWithoutVersion) return;
                 found.push({
                     id,
                     source: 'ua',

@@ -11,7 +11,6 @@ export interface CPURow extends RowSpec<string, CPUSignal> {
 const word = (words: string, bitness: CPUSignal['bitness']) => ({
     words,
     bitness,
-    versionOptional: true as const,
 });
 
 // Edges only where two architectures can share a UA: a 64-bit token beats the 32-bit family it extends.

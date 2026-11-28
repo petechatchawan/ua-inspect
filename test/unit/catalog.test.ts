@@ -53,14 +53,14 @@ describe('catalog references', () => {
 
     it('gives each Client Hints brand to exactly one browser', () => {
         const brands = Object.values(BROWSERS).flatMap((row) =>
-            row.brands.map((brand) => brand.toLowerCase()),
+            (row.brands ?? []).map((brand) => brand.toLowerCase()),
         );
         expect(brands.filter((brand, index) => brands.indexOf(brand) !== index)).toEqual([]);
     });
 
     it('gives each Client Hints platform to exactly one OS', () => {
         const platforms = Object.values(OPERATING_SYSTEMS).flatMap((row) =>
-            row.platforms.map((value) => value.toLowerCase()),
+            (row.platforms ?? []).map((value) => value.toLowerCase()),
         );
         expect(platforms.filter((value, index) => platforms.indexOf(value) !== index)).toEqual([]);
     });

@@ -34,6 +34,7 @@ Reports an iPad as `ios`, removes the `ipados` id, and makes `is()` reject queri
 
 ### Internal
 
+- Catalog rows no longer repeat the version flag and empty `platforms` and `brands`. `compileMatcher` takes a `versionDefault`, and a signal sets `versionRequired` or `versionOptional` against it.
 - Catalog rows use `productIs` instead of `valueIs`. `compileMatcher` rejects a row that sets `skip` without `words`, `productIs` without `product`, or both `versionFrom` and `versionPrefer`.
 - Document the bot browser tokens, the detection evidence sources, and the match row fields.
 - CI runs `npm run typecheck`, so the type-level assertions and the documented examples gate every pull request.

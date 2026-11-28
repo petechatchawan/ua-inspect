@@ -37,21 +37,23 @@ import { MAX_UA_LENGTH, readVersion, scan, type Scan } from './scan';
 const BROWSER_MATCHER = compileMatcher<BrowserId, BrowserSignal>(BROWSERS);
 const CONTEXT_MATCHER = compileMatcher<AppId>(CONTEXTS);
 const CLIENT_MATCHER = compileMatcher<ClientId>(CLIENTS);
-const OS_MATCHER = compileMatcher<OSId>(OPERATING_SYSTEMS);
-const CPU_MATCHER = compileMatcher<CPUArchitecture, CPUSignal>(CPUS);
+const OS_MATCHER = compileMatcher<OSId>(OPERATING_SYSTEMS, { versionDefault: 'optional' });
+const CPU_MATCHER = compileMatcher<CPUArchitecture, CPUSignal>(CPUS, {
+    versionDefault: 'optional',
+});
 
 /** Chrome 28 is the first Blink release; earlier Chrome and Chromium builds render with WebKit. */
 const CHROME_BLINK_EPOCH = 28;
 
 const PLATFORM_TO_OS = new Map<string, OSId>();
 for (const id of Object.keys(OPERATING_SYSTEMS) as OSId[]) {
-    for (const platform of OPERATING_SYSTEMS[id].platforms)
+    for (const platform of OPERATING_SYSTEMS[id].platforms ?? [])
         PLATFORM_TO_OS.set(platform.toLowerCase(), id);
 }
 
 const BRAND_TO_BROWSER = new Map<string, BrowserId>();
 for (const id of Object.keys(BROWSERS) as BrowserId[]) {
-    for (const brand of BROWSERS[id].brands) BRAND_TO_BROWSER.set(brand.toLowerCase(), id);
+    for (const brand of BROWSERS[id].brands ?? []) BRAND_TO_BROWSER.set(brand.toLowerCase(), id);
 }
 
 const CONTEXT_IGNORES = new Map<AppId, ReadonlySet<string>>();
