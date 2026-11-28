@@ -1,10 +1,11 @@
 import path from 'node:path';
 import { ESLint } from 'eslint';
 
-// Lints a text buffer as `src/core/probe.ts` with the repository's real config, so the test fails
-// when someone weakens the `src` bans.
+// Lints a text buffer in place of `src/core/scan.ts` with the repository's real config, so the
+// test fails when someone weakens the `src` bans. The path must be a tracked file, because the
+// type-aware parser only accepts files that the TypeScript project contains.
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
-const FILE = path.join(ROOT, 'src', 'core', 'probe.ts');
+const FILE = path.join(ROOT, 'src', 'core', 'scan.ts');
 const eslint = new ESLint({ cwd: ROOT });
 
 async function ruleIds(code: string): Promise<string[]> {
