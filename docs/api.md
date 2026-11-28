@@ -43,7 +43,7 @@ interface Version {
 }
 ```
 
-`patch` is the third numeric segment, not a SemVer patch number. `String(version)` and template strings return the dotted version.
+`patch` is the third numeric segment, not a SemVer patch number. `String(version)` and template strings return the dotted version. A `Version` copied through JSON or `structuredClone` is a plain `{ full, major, minor, patch }` with no `toString()`, so read `.full`.
 
 ## Parsing
 
@@ -66,7 +66,7 @@ type ParseRequestInput = HeaderSource | { headers: HeaderSource; userAgent?: str
 function parseRequest(input: ParseRequestInput): UAInfo;
 ```
 
-Reads the User-Agent and the `Sec-CH-UA-*` headers that are present. It accepts a `Request`, a `Headers` object, or a plain header record. A null or non-object input returns the empty result. It does not emit `Accept-CH` or manage caching. Header values that are not strings or string arrays are treated as missing. An array joins with `, `.
+Reads the User-Agent and the `Sec-CH-UA-*` headers that are present. It accepts a `Request`, a `Headers` object, or a plain header record. A null or non-object input returns the empty result. It does not emit `Accept-CH` or manage caching. Header values that are not strings or string arrays are treated as missing, and so is a `userAgent` that is not a string. An array joins with `, `.
 
 ### `detect(options?)`
 

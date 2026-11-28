@@ -52,7 +52,7 @@ describe('browser detection', () => {
             'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 ' +
             '(KHTML, like Gecko) CriOS/150.0.0.0 Mobile/15E148 Safari/604.1';
         const result = parse(ua);
-        expect(result.browser).toMatchObject({ name: 'chrome', family: 'chromium' });
+        expect(result.browser).toMatchObject({ name: 'chrome-mobile', family: 'chromium' });
         expect(result.engine.name).toBe('webkit');
     });
 

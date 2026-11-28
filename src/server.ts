@@ -71,6 +71,8 @@ export function parseRequest(input: ParseRequestInput): UAInfo {
     }
     const requestLike = isRequestLikeInput(input) ? input : { headers: input };
     const read = (name: string) => readHeader(requestLike.headers, name);
-    const ua = requestLike.userAgent ?? read('user-agent') ?? '';
+    const ua =
+        (typeof requestLike.userAgent === 'string' ? requestLike.userAgent : read('user-agent')) ??
+        '';
     return resolve(ua, decodeClientHints(read), null);
 }

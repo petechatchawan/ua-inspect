@@ -27,6 +27,17 @@ describe('Version', () => {
     });
 });
 
+describe('Version serialization', () => {
+    it('loses toString when copied through JSON', () => {
+        const live = readVersion('150.0.6723.92');
+        const copy: unknown = JSON.parse(JSON.stringify(live));
+
+        expect(`${live}`).toBe('150.0.6723.92');
+        expect(Object.keys(copy as object)).toEqual(['full', 'major', 'minor', 'patch']);
+        expect(`${copy}`).toBe('[object Object]');
+    });
+});
+
 describe('atLeast', () => {
     const version = (full: string) => {
         const parsed = readVersion(full);

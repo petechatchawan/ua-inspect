@@ -28,11 +28,15 @@ Fixes OnePlus CPH detection and widens the model prefixes for five existing vend
 
 ### Fixed
 
+- `label()` returns the fallback for an inherited key such as `constructor` or `__proto__`, and for an unknown kind. It previously returned a function or an object, or threw a `TypeError`.
+- `parseRequest()` ignores a `userAgent` that is not a string and reads the `user-agent` header instead. It previously threw a `TypeError`.
 - `parseRequest()` and `readHeader()` return an empty result or `null` for a null or non-object input instead of throwing. TypeScript still rejects those values.
 - `atLeast()` returns `false` for a value that is not a `Version`. It previously threw a `TypeError`.
 
 ### Changed
 
+- Chrome on iOS and iPadOS (`CriOS`) reports `chrome-mobile` instead of `chrome`, as the 1.1.0 migration table in the README already said. Family `chromium` and engine `webkit` are unchanged.
+- A `Version` copied through JSON or `structuredClone` is a plain `{ full, major, minor, patch }` with no `toString()`. The documentation now says to read `full`.
 - `is(info, {})` no longer compiles. The literal was always true, so no runtime result changes. JavaScript callers still get `true` and a development warning.
 - `is()` warns once in development when a query key is set to `undefined`, because that key does not filter.
 - `isBot()` narrows `client.type` to `bot`, `crawler`, or `ai-crawler`.
