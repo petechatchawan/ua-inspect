@@ -33,8 +33,8 @@ behaviour that matters (see section 6); they are not a coverage score.
 `whale`, `yandex-browser`
 
 `chrome-mobile`, `firefox-mobile` and `safari-mobile` are form-factor variants, not separate
-products. A phone build carries the `Mobile` token: Chrome on Android or HarmonyOS reports
-`chrome-mobile`, Safari on iOS or iPadOS reports `safari-mobile`, and the desktop and tablet builds
+products. A phone build carries the `Mobile` token: Chrome on Android, HarmonyOS, iOS or iPadOS
+reports `chrome-mobile`, Safari on iOS or iPadOS reports `safari-mobile`, and the desktop and tablet builds
 keep `chrome` and `safari`. Firefox on Android, iOS or iPadOS reports `firefox-mobile`; the
 `FxiOS/` token names that build on its own.
 

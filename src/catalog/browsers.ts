@@ -89,6 +89,7 @@ const rows = {
                 fallback: true,
             },
             { product: 'CrMo', os: osIn('android'), with: ['mobile'], fallback: true },
+            { product: 'CriOS', os: osIn('ios', 'ipados') },
         ],
     },
     chromium: {

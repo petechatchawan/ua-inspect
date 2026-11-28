@@ -187,7 +187,7 @@ type Version = {
 };
 ```
 
-A string with no leading integer is not a version, so the field is `null`. `patch` is the third numeric segment, not a SemVer patch number. Template strings and `String(version)` return the dotted version.
+A string with no leading integer is not a version, so the field is `null`. `patch` is the third numeric segment, not a SemVer patch number. Template strings and `String(version)` return the dotted version. A `Version` copied through JSON or `structuredClone` is a plain `{ full, major, minor, patch }` with no `toString()`, so read `.full`.
 
 ### Stable identities
 

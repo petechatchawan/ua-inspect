@@ -70,8 +70,9 @@ export function label(
     fallback = 'Unknown',
 ): string {
     if (id === null || id === undefined) return fallback;
+    if (!Object.prototype.hasOwnProperty.call(labels, kind)) return fallback;
     const table = labels[kind] as Readonly<Record<string, string>>;
-    return table[id] ?? fallback;
+    return Object.prototype.hasOwnProperty.call(table, id) ? (table[id] ?? fallback) : fallback;
 }
 
 function formatVersion(label: string, version: Version | null): string {

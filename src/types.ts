@@ -24,7 +24,10 @@ export interface Version {
     readonly major: number;
     readonly minor: number | null;
     readonly patch: number | null;
-    /** The dotted version as reported. Template strings and `String()` use it. */
+    /**
+     * The dotted version as reported. Template strings and `String()` use it. A copy made with
+     * JSON or `structuredClone` is a plain object with no `toString()`, so read `full`.
+     */
     toString(): string;
 }
 
