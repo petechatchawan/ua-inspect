@@ -580,8 +580,8 @@ These are not required for correctness. Ship them when the area is already being
 - Type: `refactor`
 - Size: S
 - Problem: `isMobile`, `isTablet`, and `isDesktop` are type predicates, while `isIPad` returns `boolean`. The name suggests a predicate.
-- Options: add a proper predicate for the `ipados` case, rename the current function to `looksLikeIPad`, or document the difference. Prefer a predicate that narrows `os.name` to `'ipados'` only, since the iPad model case can also be `ios`.
-- Status: done in 1.6.1 by removing the `ipados` id. An iPad reports `os.name: 'ios'`, and `isIPad` is a type predicate on `device.model`.
+- Options: add a proper predicate, rename the current function to `looksLikeIPad`, or document the difference.
+- Status: done in 1.6.1. An iPad reports `os.name: 'ios'`, and `isIPad` is a type predicate on `device.model`.
 
 ### REF-07 Warn on non-string `parse()` input
 
@@ -603,9 +603,9 @@ These are not required for correctness. Ship them when the area is already being
 
 - Type: `fix`
 - Size: S
-- Evidence: `detect()` on an iPad in desktop mode reports `os: { name: 'ipados', version: null }` although the Safari `Version/17.0` token is present.
-- Change: reuse the `Version/` token when the recovered OS is iPadOS and the browser is Safari.
-- Status: done in 1.3.0, and since 1.6.1 the recovered OS is `ios` because the `ipados` id no longer exists.
+- Evidence: `detect()` on an iPad in desktop mode reported a `null` OS version although the Safari `Version/17.0` token is present.
+- Change: reuse the `Version/` token when the OS is recovered from touch evidence and the browser is Safari.
+- Status: done in 1.3.0.
 
 ### NIT-03 Decide the array User-Agent header behavior
 

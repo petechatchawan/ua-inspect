@@ -7,12 +7,12 @@ All notable changes to `ua-inspect` are documented in this file.
 
 ## 1.6.1 — 2026-11-29
 
-Reports an iPad as `ios`, removes the `ipados` id, and makes `is()` reject queries that cannot work. Chrome on iOS now reports `chrome-mobile`, as the 1.1.0 migration table already said. Read the breaking list and "Migrating to 1.6.1" in the README before upgrading.
+Reports an iPad as `ios`, removes the `ipados` id, and makes `is()` reject queries that cannot work. Chrome on iOS now reports `chrome-mobile`, as the 1.1.0 migration table already said. Read the breaking list before upgrading.
 
 ### Breaking changes
 
-- The `ipados` OS id is removed. An iPad reports `os.name: 'ios'`, with `device` `tablet` and model `iPad`. A `Sec-CH-UA-Platform: "iPadOS"` hint resolves to `ios`. `OSId` and `labels.os` lose `ipados`.
-- `isIPadOS` is removed from `ua-inspect` and `ua-inspect/check`.
+- The `ipados` OS id is removed. An iPad reports `os.name: 'ios'`, with `device` `tablet` and model `iPad`. `OSId` and `labels.os` lose `ipados`. Replace `os: 'ipados'` with `os: 'ios'` plus `device: 'tablet'`, or with `isIPad(info)`, and replace `{ os: ['ios', 'ipados'] }` with `{ os: 'ios' }`.
+- `isIPadOS` is removed from `ua-inspect` and `ua-inspect/check`. Use `isIPad(info)`.
 - `isIPad` is a type predicate on `device.model`. It no longer returns true from the OS, which is never `ipados` now.
 - Chrome on iOS (`CriOS`) reports `chrome-mobile` instead of `chrome`. `is(info, { browser: 'chrome' })` no longer matches Chrome on an iPhone or iPad. Use `chrome-mobile` or `{ family: 'chromium' }`. Family `chromium` and engine `webkit` are unchanged.
 - `is()` rejects an unknown query key, a literal empty array such as `{ browser: [] }`, and an empty object literal at compile time. A key beside a valid key that is not in `Query` no longer compiles. The empty literal was always true, so no runtime result changes, and JavaScript callers still get `true` and a development warning.

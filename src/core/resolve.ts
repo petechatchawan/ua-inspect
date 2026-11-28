@@ -363,9 +363,10 @@ export function resolve(
     const mode = embedded ? (browser.mode === 'headless' ? 'headless' : 'webview') : browser.mode;
 
     let device = resolveDevice(scanned, uaOS.name, hints);
-    // An iPad is iOS. iPadOS 13+ Safari requests the desktop site and sends a Macintosh User-Agent.
-    // Safari has no Client Hints, so the runtime touch check is the only evidence left. The OS
-    // guard keeps a real Mac (no touch points) and any non-Mac string out of this branch.
+    // An iPad is iOS. Safari on an iPad (iOS 13 and later) requests the desktop site and sends a
+    // Macintosh User-Agent. Safari has no Client Hints, so the runtime touch check is the only
+    // evidence left. The OS guard keeps a real Mac (no touch points) and any non-Mac string out of
+    // this branch.
     if (runtime?.touchMac === true && uaOS.name === 'macos') {
         // Safari on iOS reports its release through `Version/`, which tracks the iPad's iOS release.
         os = {
