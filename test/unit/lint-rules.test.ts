@@ -14,6 +14,12 @@ async function ruleIds(code: string): Promise<string[]> {
 }
 
 describe('src lint bans', () => {
+    // The first type-aware lint of a run can return no messages while the project loads, so a
+    // throwaway call comes first. Without it the first case fails in a full suite run.
+    beforeAll(async () => {
+        await ruleIds('export const warm = 1;\n');
+    });
+
     it.each([
         ['a regex literal', 'export const r = /x/;'],
         ['new RegExp', "export const r = new RegExp('a');"],
