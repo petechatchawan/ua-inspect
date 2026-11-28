@@ -58,8 +58,7 @@ const rows = {
     },
     ios: {
         label: 'iOS',
-        // `iPadOS` is the platform hint an iPad sends. It resolves to `ios`.
-        platforms: ['iOS', 'iPadOS'],
+        platforms: ['iOS'],
         // Some app User-Agents carry no `CPU iPhone OS` token and only name `iOS` in their own suffix.
         // An iPad sends `CPU OS`, with no `iPhone`.
         match: [

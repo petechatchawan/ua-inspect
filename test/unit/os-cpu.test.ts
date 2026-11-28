@@ -123,11 +123,6 @@ describe('OS from Client Hints', () => {
         expect(resolve(ua, hints({ platform: 'iOS' }), null).os.name).toBe('ios');
     });
 
-    it('resolves an iPadOS platform hint to ios', () => {
-        const ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
-        expect(resolve(ua, hints({ platform: 'iPadOS' }), null).os.name).toBe('ios');
-    });
-
     it('lets a stronger hint replace an unrelated UA OS and takes its version', () => {
         const ua = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36';
         const result = resolve(ua, hints({ platform: 'Android', platformVersion: '14.0.0' }), null);

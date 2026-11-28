@@ -298,16 +298,6 @@ The stock Android browser is `android-browser`. It is the only client that sends
 
 `is(info, { browser: 'chrome' })` no longer matches a phone. Use `chrome-mobile`, both ids, or `family: 'chromium'`. Removing or renaming an id is a major release. See [CONTRIBUTING.md](https://github.com/petechatchawan/ua-inspect/blob/master/CONTRIBUTING.md) for the policy.
 
-#### Migrating to 1.6.1
-
-1.6.1 reports an iPad as `ios` and removes the `ipados` id and `isIPadOS`:
-
-| 1.6.0 and earlier                     | 1.6.1                                                  |
-| ------------------------------------- | ------------------------------------------------------ |
-| `os: 'ipados'`                        | `os: 'ios'` plus `device: 'tablet'`, or `isIPad(info)` |
-| `isIPadOS(info)`                      | `isIPad(info)`                                         |
-| `is(info, { os: ['ios', 'ipados'] })` | `is(info, { os: 'ios' })`                              |
-
 ### Supported dimensions
 
 | Dimension          | Count | Ids                                                                                                                                                                                                               |
