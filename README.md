@@ -282,6 +282,10 @@ Android WebView is `browser.mode === 'webview'`, not a separate browser.
 
 Chrome on a phone is `chrome-mobile`, and Safari on iOS is `safari-mobile`. Desktop and tablet builds stay `chrome` and `safari`. A phone build carries the `Mobile` token; both rows are fallbacks, so a specific product such as Samsung Internet or a specific fork still wins. Firefox on Android or iOS is `firefox-mobile`.
 
+Known host-app metadata is ignored for the app that owns it. A TikTok Android WebView reports `chrome-mobile` with the Chrome build, and Discord desktop reports the Chromium host as `chrome`. The same products in a string with no known context still suppress a fallback browser identity.
+
+The stock Android browser is `android-browser`. It is the only client that sends a `Version/` token on Android with no Chrome token. Android 4.4 rebuilt it on Chromium, so those builds carry `Chrome/` and stay `chrome-mobile`, which a modern in-app WebView also reports.
+
 #### Migrating from 1.0 ids
 
 1.1.0 split phone builds into their own ids. These strings now report a different `browser.name`:
@@ -303,10 +307,6 @@ Chrome on a phone is `chrome-mobile`, and Safari on iOS is `safari-mobile`. Desk
 | `os: 'ipados'`                        | `os: 'ios'` plus `device: 'tablet'`, or `isIPad(info)` |
 | `isIPadOS(info)`                      | `isIPad(info)`                                         |
 | `is(info, { os: ['ios', 'ipados'] })` | `is(info, { os: 'ios' })`                              |
-
-Known host-app metadata is ignored for the app that owns it. A TikTok Android WebView reports `chrome-mobile` with the Chrome build, and Discord desktop reports the Chromium host as `chrome`. The same products in a string with no known context still suppress a fallback browser identity.
-
-The stock Android browser is `android-browser`. It is the only client that sends a `Version/` token on Android with no Chrome token. Android 4.4 rebuilt it on Chromium, so those builds carry `Chrome/` and stay `chrome-mobile`, which a modern in-app WebView also reports.
 
 ### Supported dimensions
 

@@ -273,8 +273,8 @@ const rows = {
             },
         ],
     },
-    // Safari on iOS, which covers iPhone and iPad, is the mobile build; macOS stays `safari`. Both rows are fallbacks,
-    // so a specific product such as Edge on iOS still wins.
+    // Safari on iOS, which covers iPhone and iPad, is the mobile build; macOS stays `safari`.
+    // Both rows are fallbacks, so a specific product such as Edge on iOS still wins.
     'safari-mobile': {
         label: 'Safari Mobile',
         family: 'safari',
