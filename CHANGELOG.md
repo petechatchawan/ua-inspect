@@ -5,9 +5,9 @@ All notable changes to `ua-inspect` are documented in this file.
 > Versions 1.1.2, 1.2.0, and 1.3.0 are listed below but are not available on npm. Their changes
 > first shipped in 1.4.0.
 
-## 2.0.0 — 2026-11-29
+## 1.6.1 — 2026-11-29
 
-Reports an iPad as `ios`, removes the `ipados` id, and makes `is()` reject queries that cannot work. Chrome on iOS now reports `chrome-mobile`, as the 1.1.0 migration table already said. Read the breaking list and "Migrating to 2.0" in the README before upgrading.
+Reports an iPad as `ios`, removes the `ipados` id, and makes `is()` reject queries that cannot work. Chrome on iOS now reports `chrome-mobile`, as the 1.1.0 migration table already said. Read the breaking list and "Migrating to 1.6.1" in the README before upgrading.
 
 ### Breaking changes
 
