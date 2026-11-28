@@ -601,7 +601,7 @@ Check that the header source is a `Request`, a `Headers` object, or a plain reco
 
 ### `is()` matches everything or nothing
 
-TypeScript rejects an unknown key, a literal empty array, and an empty query. In JavaScript, an empty query is always true. A misspelled key is ignored, and a key whose value is `undefined` does not filter. A query that is not an object returns `false`. Development builds warn once for each case. In production, add a test with a known `UAInfo` and a literal query.
+TypeScript rejects an unknown key, a literal empty array, and an empty query. In JavaScript, an empty query is always true. A misspelled key is ignored, and a key whose value is `undefined` does not filter. A query that is not an object, or is an array, returns `false`. Development builds warn once for each case. In production, add a test with a known `UAInfo` and a literal query.
 
 ## CommonJS
 

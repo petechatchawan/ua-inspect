@@ -89,7 +89,7 @@ if (isWebView(info)) { /* browser.mode is webview */ }
 3. `labels.browser[info.browser.name]` is `undefined` when no browser is known. Guard the id.
 4. `parse(request)` returns all-null fields. Use `parseRequest(request)`.
 5. `detect()` throws during SSR. Use `parse()` or `parseRequest()`.
-6. `is(info, {})` is always true in JavaScript, and TypeScript rejects it, an unknown key, and a literal empty array. A query that is not an object returns false. A misspelled key is ignored, and a key whose value is `undefined` does not filter. Name real keys. Development builds warn.
+6. `is(info, {})` is always true in JavaScript, and TypeScript rejects it, an unknown key, and a literal empty array. A query that is not an object, or is an array, returns false. A misspelled key is ignored, and a key whose value is `undefined` does not filter. Name real keys. Development builds warn.
 
 ## Links
 

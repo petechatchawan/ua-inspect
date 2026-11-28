@@ -130,7 +130,7 @@ function warnAboutQuery(query: Query): void {
  *
  * TypeScript rejects an unknown key, a literal empty array, and an empty query. At runtime, an
  * unknown key is ignored and an empty object returns `true`, each with a development warning. A
- * query that is not an object returns `false` and warns once in development.
+ * query that is not an object, or is an array, returns `false` and warns once in development.
  *
  * @example
  * if (is(info, { browser: ['chrome', 'edge'], os: 'windows' })) {
@@ -141,7 +141,7 @@ export function is<Q extends Query>(
     info: UAInfo,
     query: keyof Q extends never ? never : Q & Strict<Q>,
 ): info is UAInfo & Narrowed<Q> {
-    if (typeof query !== 'object' || query === null) {
+    if (typeof query !== 'object' || query === null || Array.isArray(query)) {
         if (IS_DEVELOPMENT) warnOnce('invalid-query', 'is(): the query must be an object.');
         return false;
     }

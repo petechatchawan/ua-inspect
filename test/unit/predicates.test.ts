@@ -115,12 +115,14 @@ describe('is', () => {
         warn.mockRestore();
     });
 
-    it('returns false for a query that is not an object', () => {
+    it('returns false for a query that is not an object or is an array', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
         expect(is(chromeAndroid, 'chrome' as never)).toBe(false);
         expect(is(chromeAndroid, null as never)).toBe(false);
         expect(is(chromeAndroid, undefined as never)).toBe(false);
         expect(is(chromeAndroid, 1 as never)).toBe(false);
+        expect(is(chromeAndroid, [] as never)).toBe(false);
+        expect(is(chromeAndroid, ['chrome'] as never)).toBe(false);
         expect(warn).toHaveBeenCalledTimes(1);
         expect(warn).toHaveBeenCalledWith(expect.stringContaining('must be an object'));
         warn.mockRestore();

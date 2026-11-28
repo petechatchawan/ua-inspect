@@ -32,7 +32,7 @@ Fixes OnePlus CPH detection and widens the model prefixes for five existing vend
 - `isIPadOS` is removed from `ua-inspect` and `ua-inspect/check`.
 - `isIPad` is a type predicate on `device.model`. It no longer returns true from the OS, which is never `ipados` now.
 - `is()` rejects an unknown query key and a literal empty array such as `{ browser: [] }` at compile time. A key beside a valid key that is not in `Query` no longer compiles.
-- `is()` returns `false` for a query that is not an object, and warns once in development. A string query returned `true` and `null` threw.
+- `is()` returns `false` for a query that is not an object or is an array, and warns once in development. A string or array query returned `true` and `null` threw.
 
 ### Fixed
 
