@@ -23,7 +23,7 @@
         }
     },
     {
-        "id": "twitter-ipados-15-7",
+        "id": "twitter-ios-ipad-15-7",
         "ua": "Mozilla/5.0 (iPad; CPU OS 15_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/19H12 Twitter for iPhone/10.34",
         "note": "This iOS string carries no `Safari/` token, so no browser is claimed.",
         "expect": {

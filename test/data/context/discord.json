@@ -29,7 +29,7 @@
         }
     },
     {
-        "id": "discord-ipados-52",
+        "id": "discord-ios-ipad-52",
         "ua": "Discord/52.0 (iPad; iOS 14.4; Scale/2.00)",
         "note": "The `Discord/` token names the app, not a browser, so the app is reported as context.",
         "expect": {

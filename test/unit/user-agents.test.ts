@@ -56,7 +56,7 @@ const UNPROVEN_IDS = [
     'device-nexus-5x',
     'device-oneplus-12r',
     'device-windows-desktop',
-    'discord-ipados-52',
+    'discord-ios-ipad-52',
     'discord-linux-0-0-26',
     'edge-android-11-webview',
     'edge-android-8-g8441',
@@ -84,7 +84,7 @@ const UNPROVEN_IDS = [
     'firefox-mobile-android-7-nexus-5x',
     'firefox-mobile-ios-16',
     'firefox-mobile-ios-9',
-    'firefox-mobile-ipados-8',
+    'firefox-mobile-ios-ipad-8',
     'firefox-windows-15-alpha',
     'headless-chrome-60-macos',
     'headless-chrome-no-version-linux',
@@ -134,7 +134,7 @@ const UNPROVEN_IDS = [
     'tiktok-ios-18-6-trill-43',
     'tiktok-lite-android-8',
     'twitter-android-13-cph2531',
-    'twitter-ipados-15-7',
+    'twitter-ios-ipad-15-7',
     'vivo-browser-android-13',
 ];
 
