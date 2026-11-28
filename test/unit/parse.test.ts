@@ -83,12 +83,12 @@ describe('parse', () => {
         });
     });
 
-    it('distinguishes iPadOS and tablet from iOS mobile', () => {
+    it('reports an iPad as iOS on a tablet', () => {
         const result = parse(
             'Mozilla/5.0 (iPad; CPU OS 18_7 like Mac OS X) AppleWebKit/605.1.15 ' +
                 '(KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1',
         );
-        expect(result.os.name).toBe('ipados');
+        expect(result.os.name).toBe('ios');
         expect(result.device.type).toBe('tablet');
     });
 

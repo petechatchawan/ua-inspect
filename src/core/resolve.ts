@@ -181,7 +181,7 @@ function resolveEngine(
         return { name: 'gecko', version: readVersion(rv ? rv.slice(3) : null) };
     };
 
-    if (os === 'ios' || os === 'ipados') return webKitVersion();
+    if (os === 'ios') return webKitVersion();
     if (declared === 'blink') return { name: 'blink', version: null };
     if (declared === 'gecko') return geckoVersion();
     if (declared === 'webkit') return webKitVersion();
@@ -250,7 +250,7 @@ function scaleVersion(id: OSId, version: Version | null, source: 'ua' | 'hints')
 // `Version/` token keeps reporting the release. A frozen 18/19 platform version therefore yields
 // to a `Version/` of 26 or more. Other browsers on iOS carry no such token, so they stay frozen.
 function unfrozenIOSVersion(os: OSInfo, scanned: Scan): Version | null {
-    if ((os.name !== 'ios' && os.name !== 'ipados') || os.version === null) return null;
+    if (os.name !== 'ios' || os.version === null) return null;
     if (os.version.major !== 18 && os.version.major !== 19) return null;
     const token = scanned.products.find((product) => product.name === 'version' && product.top);
     const real = readVersion(token?.version ?? null);
@@ -361,13 +361,13 @@ export function resolve(
     const mode = embedded ? (browser.mode === 'headless' ? 'headless' : 'webview') : browser.mode;
 
     let device = resolveDevice(scanned, uaOS.name, hints);
-    // iPadOS 13+ Safari requests the desktop site and sends a Macintosh User-Agent. Safari has no
-    // Client Hints, so the runtime touch check is the only evidence left. The OS guard keeps a real
-    // Mac (no touch points) and any non-Mac string out of this branch.
+    // An iPad is iOS. iPadOS 13+ Safari requests the desktop site and sends a Macintosh User-Agent.
+    // Safari has no Client Hints, so the runtime touch check is the only evidence left. The OS
+    // guard keeps a real Mac (no touch points) and any non-Mac string out of this branch.
     if (runtime?.touchMac === true && uaOS.name === 'macos') {
-        // Safari on iOS reports its release through `Version/`, which tracks the iPadOS release.
+        // Safari on iOS reports its release through `Version/`, which tracks the iPad's iOS release.
         os = {
-            name: 'ipados',
+            name: 'ios',
             version: readVersion(
                 scanned.products.find((product) => product.name === 'version' && product.top)
                     ?.version ?? null,

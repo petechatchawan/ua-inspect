@@ -26,6 +26,12 @@ Fixes OnePlus CPH detection and widens the model prefixes for five existing vend
 
 ## Unreleased
 
+### Breaking changes
+
+- The `ipados` OS id is removed. An iPad reports `os.name: 'ios'`, with `device` `tablet` and model `iPad`. A `Sec-CH-UA-Platform: "iPadOS"` hint resolves to `ios`. `OSId` and `labels.os` lose `ipados`.
+- `isIPadOS` is removed from `ua-inspect` and `ua-inspect/check`.
+- `isIPad` is a type predicate on `device.model`. It no longer returns true from the OS, which is never `ipados` now.
+
 ### Fixed
 
 - `label()` returns the fallback for an inherited key such as `constructor` or `__proto__`, and for an unknown kind. It previously returned a function or an object, or threw a `TypeError`.
@@ -35,7 +41,7 @@ Fixes OnePlus CPH detection and widens the model prefixes for five existing vend
 
 ### Changed
 
-- Chrome on iOS and iPadOS (`CriOS`) reports `chrome-mobile` instead of `chrome`, as the 1.1.0 migration table in the README already said. Family `chromium` and engine `webkit` are unchanged.
+- Chrome on iOS (`CriOS`) reports `chrome-mobile` instead of `chrome`, as the 1.1.0 migration table in the README already said. Family `chromium` and engine `webkit` are unchanged.
 - A `Version` copied through JSON or `structuredClone` is a plain `{ full, major, minor, patch }` with no `toString()`. The documentation now says to read `full`.
 - `is(info, {})` no longer compiles. The literal was always true, so no runtime result changes. JavaScript callers still get `true` and a development warning.
 - `is()` warns once in development when a query key is set to `undefined`, because that key does not filter.

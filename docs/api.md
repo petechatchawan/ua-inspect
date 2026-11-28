@@ -4,13 +4,13 @@ The public API of `ua-inspect` 1.5 and later. For a task-oriented guide, read th
 
 ## Entry points
 
-| Import               | Exports                                                                                                                                                                   |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ua-inspect`         | `parse`, `is`, `atLeast`, `isBot`, `isMobile`, `isTablet`, `isDesktop`, `isIPad`, `isIPadOS`, `isInApp`, `isWebView`, `describe`, `label`, `labels`, and the result types |
-| `ua-inspect/check`   | `is`, `atLeast`, and the predicates, without `labels`                                                                                                                     |
-| `ua-inspect/server`  | `parseRequest`, `readHeader`, and the header types                                                                                                                        |
-| `ua-inspect/browser` | `detect`, `DetectOptions`, and `LiffAdapter`                                                                                                                              |
-| `ua-inspect/labels`  | `labels`, `label`, `describe`, and `LabelKind`                                                                                                                            |
+| Import               | Exports                                                                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ua-inspect`         | `parse`, `is`, `atLeast`, `isBot`, `isMobile`, `isTablet`, `isDesktop`, `isIPad`, `isInApp`, `isWebView`, `describe`, `label`, `labels`, and the result types |
+| `ua-inspect/check`   | `is`, `atLeast`, and the predicates, without `labels`                                                                                                         |
+| `ua-inspect/server`  | `parseRequest`, `readHeader`, and the header types                                                                                                            |
+| `ua-inspect/browser` | `detect`, `DetectOptions`, and `LiffAdapter`                                                                                                                  |
+| `ua-inspect/labels`  | `labels`, `label`, `describe`, and `LabelKind`                                                                                                                |
 
 ## Result
 
@@ -135,12 +135,11 @@ Compares segment by segment. Missing segments count as zero. A null version, a m
 | `isMobile(info)`  | `device.type` is `mobile`                          | `device.type`  |
 | `isTablet(info)`  | `device.type` is `tablet`                          | `device.type`  |
 | `isDesktop(info)` | `device.type` is `desktop`                         | `device.type`  |
-| `isIPad(info)`    | `os.name` is `ipados` or `device.model` is `iPad`  | no             |
-| `isIPadOS(info)`  | `os.name` is `ipados`                              | `os.name`      |
+| `isIPad(info)`    | `device.model` is `iPad`                           | `device.model` |
 | `isInApp(info)`   | `context.type` is `in-app-browser` or `mini-app`   | `context.type` |
 | `isWebView(info)` | `browser.mode` is `webview`                        | `browser.mode` |
 
-`isIPad` is not a type predicate because either the OS or the model can establish it. Use `isIPadOS` when you need `os.name` narrowed.
+An iPad reports `os.name: 'ios'`. `isIPad` narrows `device.model` to `'iPad'`.
 
 ## Display
 

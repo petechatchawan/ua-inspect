@@ -209,7 +209,6 @@ export function isBot(info: UAInfo): info is BotInfo {
 }
 
 type NarrowDevice<T extends DeviceType> = UAInfo & { readonly device: { readonly type: T } };
-type NarrowOS<T extends OSId> = UAInfo & { readonly os: { readonly name: T } };
 type InAppInfo = UAInfo & {
     readonly context: { readonly type: 'in-app-browser' | 'mini-app' };
 };
@@ -240,20 +239,13 @@ export function isWebView(info: UAInfo): info is WebViewInfo {
     return info.browser.mode === 'webview';
 }
 
-/** True when `os` is iPadOS. Narrows `os.name` to `'ipados'`. */
-export function isIPadOS(info: UAInfo): info is NarrowOS<'ipados'> {
-    return info.os.name === 'ipados';
-}
-
 /**
- * True when the result names an iPad: `os` is `ipados`, or the device model is `iPad`.
- * The model check matters because an app string can name `iPad` without the `CPU OS` token,
- * in which case the OS reads as `ios`. An iPad in desktop mode sends a Macintosh User-Agent,
- * so `parse()` cannot see it; only `detect()` recovers it through touch evidence.
- *
- * This is not a type predicate because either field can establish it. Use `isIPadOS` when you
- * need `os.name` narrowed.
+ * True when the device model is `iPad`. Narrows `device.model` to `'iPad'`. An iPad reports
+ * `os.name: 'ios'`. An iPad in desktop mode sends a Macintosh User-Agent, so `parse()` cannot see
+ * it; only `detect()` recovers it through touch evidence.
  */
-export function isIPad(info: UAInfo): boolean {
-    return info.os.name === 'ipados' || info.device.model === 'iPad';
+export function isIPad(
+    info: UAInfo,
+): info is UAInfo & { readonly device: { readonly model: 'iPad' } } {
+    return info.device.model === 'iPad';
 }

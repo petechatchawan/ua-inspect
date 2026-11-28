@@ -7,7 +7,7 @@ Install with `npm install ua-inspect`.
 ## Imports
 
 ```ts
-import { atLeast, describe, is, isBot, isDesktop, isIPad, isIPadOS, isInApp, isMobile, isTablet, isWebView, label, labels, parse } from 'ua-inspect';
+import { atLeast, describe, is, isBot, isDesktop, isIPad, isInApp, isMobile, isTablet, isWebView, label, labels, parse } from 'ua-inspect';
 import { parseRequest } from 'ua-inspect/server';
 import { detect } from 'ua-inspect/browser';
 ```
@@ -39,7 +39,7 @@ interface UAInfo {
 
 - Every unknown value is `null`. There is no `"unknown"` sentinel.
 - `Version` is `{ full, major, minor, patch, toString() }`. A copy through JSON or `structuredClone` has no `toString()`, so read `full`. Use `atLeast(version, '130')` for a floor, or read `major`.
-- `isIPad` covers the iPadOS id or the `iPad` model. `isIPadOS` narrows `os.name` to `'ipados'`.
+- An iPad reports `os.name: 'ios'`. `isIPad` narrows `device.model` to `'iPad'`.
 - Ids are lowercase strings. `labels` maps an id to display text.
 - `parse()` never throws. `detect()` throws outside a browser window or worker.
 - `parseRequest()` returns the empty result for a null or non-object input. `atLeast()` returns false for a value that is not a `Version`.
@@ -85,7 +85,6 @@ if (isWebView(info)) { /* browser.mode is webview */ }
 ## Pitfalls
 
 1. `is(info, { browser: 'chrome' })` is false on a phone. Use `chrome-mobile` or `family: 'chromium'`.
-2. `is(info, { os: 'ios' })` is false on an iPad. Use `['ios', 'ipados']` or `isIPad(info)`.
 3. `info.browser.version > 120` is false. `Version` is an object. Use `atLeast()`.
 4. `labels.browser[info.browser.name]` is `undefined` when no browser is known. Guard the id.
 5. `parse(request)` returns all-null fields. Use `parseRequest(request)`.

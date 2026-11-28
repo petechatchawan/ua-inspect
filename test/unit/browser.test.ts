@@ -123,7 +123,7 @@ describe('browser detection', () => {
         expect(parse(ua).browser).toMatchObject({ name: 'chrome-mobile', mode: 'webview' });
     });
 
-    it('reports Safari on iOS and iPadOS as safari-mobile', () => {
+    it('reports Safari on iPhone and iPad as safari-mobile', () => {
         const iphone =
             'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 ' +
             '(KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1';
