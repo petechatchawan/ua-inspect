@@ -56,6 +56,16 @@ describe('browser detection', () => {
         expect(result.engine.name).toBe('webkit');
     });
 
+    it.each([
+        ['an iPhone', 'iPhone; CPU iPhone OS 17_1'],
+        ['an iPad', 'iPad; CPU OS 17_1'],
+    ])('reports Chrome on %s as chrome-mobile', (_label, platform) => {
+        const ua =
+            `Mozilla/5.0 (${platform} like Mac OS X) AppleWebKit/605.1.15 ` +
+            '(KHTML, like Gecko) CriOS/120.0.6099.119 Mobile/15E148 Safari/604.1';
+        expect(parse(ua).browser.name).toBe('chrome-mobile');
+    });
+
     it('never copies Chrome version into Blink', () => {
         const ua =
             'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +

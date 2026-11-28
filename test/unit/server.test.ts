@@ -123,6 +123,14 @@ describe('parseRequest', () => {
         expect(result).toEqual(parseRequest({}));
     });
 
+    it.each([
+        ['a number', 123],
+        ['an object', {}],
+        ['an array', ['curl/8.4.0']],
+    ])('treats %s userAgent as missing', (_label, value) => {
+        expect(parseRequest({ headers: {}, userAgent: value as never })).toEqual(parseRequest({}));
+    });
+
     it('joins a string array User-Agent', () => {
         const result = parseRequest({ 'user-agent': ['curl/8.4.0'] });
         expect(result.ua).toBe('curl/8.4.0');
