@@ -12,8 +12,8 @@ export interface BrowserRow extends RowSpec<string, BrowserSignal> {
     readonly label: string;
     readonly family: BrowserFamily | null;
     readonly engine: EngineId | null;
-    /** Sec-CH-UA brand names that identify this product. An empty list means no brand is known. */
-    readonly brands: readonly string[];
+    /** Sec-CH-UA brand names that identify this product. Omitted when no brand is known. */
+    readonly brands?: readonly string[];
     /** The brand names a generic identity, so a specific UA product is not replaced by it. */
     readonly brandIsFallback?: true;
 }
@@ -23,7 +23,6 @@ const rows = {
         label: '360 Browser',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         // The UA carries the Chrome build that the shell is built on, so its version is the reportable one.
         match: [
             { words: '360se*', versionFrom: 'Chrome', versionOptional: true },
@@ -39,7 +38,6 @@ const rows = {
         label: 'Android Browser',
         family: null,
         engine: 'webkit',
-        brands: [],
         match: [
             {
                 product: 'Version',
@@ -50,7 +48,7 @@ const rows = {
             },
         ],
     },
-    arc: { label: 'Arc', family: 'chromium', engine: 'blink', brands: [], match: ['Arc'] },
+    arc: { label: 'Arc', family: 'chromium', engine: 'blink', match: ['Arc'] },
     brave: {
         label: 'Brave',
         family: 'chromium',
@@ -79,7 +77,6 @@ const rows = {
         label: 'Chrome Mobile',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         beats: ['chrome'],
         match: [
             {
@@ -96,28 +93,24 @@ const rows = {
         label: 'Chromium',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         match: ['Chromium'],
     },
     'coc-coc': {
         label: 'Coc Coc',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         match: ['coc_coc_browser'],
     },
     duckduckgo: {
         label: 'DuckDuckGo Browser',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         match: ['Ddg', 'DuckDuckGo'],
     },
     ecosia: {
         label: 'Ecosia',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         match: [{ words: 'ecosia', versionFrom: 'Chrome', versionOptional: true }, 'Ecosia'],
     },
     edge: {
@@ -138,14 +131,12 @@ const rows = {
         label: 'Microsoft Edge Legacy',
         family: null,
         engine: 'edgehtml',
-        brands: [],
         match: ['Edge'],
     },
     firefox: {
         label: 'Firefox',
         family: 'firefox',
         engine: 'gecko',
-        brands: [],
         match: ['Firefox'],
     },
     // `FxiOS` is the iOS app token and also appears on Android, so it names the mobile build on its
@@ -154,7 +145,6 @@ const rows = {
         label: 'Firefox Mobile',
         family: 'firefox',
         engine: 'gecko',
-        brands: [],
         beats: ['firefox'],
         match: ['FxiOS', { product: 'Firefox', os: osIn('android', 'ios'), with: ['mobile'] }],
     },
@@ -162,14 +152,12 @@ const rows = {
         label: 'Huawei Browser',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         match: ['HuaweiBrowser', 'HBPC'],
     },
     ie: {
         label: 'Internet Explorer',
         family: null,
         engine: null,
-        brands: [],
         match: [
             { words: 'msie', versionOptional: true },
             { product: 'Trident', versionFrom: 'rv', versionOptional: true },
@@ -179,7 +167,6 @@ const rows = {
         label: 'Mi Browser',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         match: ['MiuiBrowser'],
     },
     opera: {
@@ -201,7 +188,6 @@ const rows = {
         label: 'Opera GX',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         beats: ['opera'],
         match: ['OPX', 'OPRGX'],
     },
@@ -209,7 +195,6 @@ const rows = {
         label: 'Opera Mini',
         family: null,
         engine: 'presto',
-        brands: [],
         beats: ['opera'],
         match: ['Opera Mini', { product: 'OPiOS', engine: 'webkit' }],
     },
@@ -217,7 +202,6 @@ const rows = {
         label: 'Opera Mobi',
         family: null,
         engine: 'presto',
-        brands: [],
         beats: ['opera'],
         // The token carries a build code, not a version; the release is in `Version/`.
         match: [{ product: 'Opera Mobi', versionFrom: 'Version' }],
@@ -226,7 +210,6 @@ const rows = {
         label: 'Opera Tablet',
         family: null,
         engine: 'presto',
-        brands: [],
         beats: ['opera'],
         match: [{ product: 'Opera Tablet', versionFrom: 'Version' }],
     },
@@ -234,16 +217,14 @@ const rows = {
         label: 'Pale Moon',
         family: 'firefox',
         engine: 'gecko',
-        brands: [],
         beats: ['firefox'],
         match: ['PaleMoon'],
     },
-    puffin: { label: 'Puffin', family: null, engine: null, brands: [], match: ['Puffin'] },
+    puffin: { label: 'Puffin', family: null, engine: null, match: ['Puffin'] },
     qq: {
         label: 'QQ Browser',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         match: [
             { product: 'MQQBrowser', without: ['micromessenger'] },
             { product: 'QQBrowser', without: ['micromessenger'] },
@@ -253,7 +234,6 @@ const rows = {
         label: 'Safari',
         family: 'safari',
         engine: 'webkit',
-        brands: [],
         // Safari on Windows keeps the `Version/` token. The builds that predate it send only
         // `Safari/<build>`, which is a WebKit build number, so such a string has no reportable release.
         match: [
@@ -279,7 +259,6 @@ const rows = {
         label: 'Safari Mobile',
         family: 'safari',
         engine: 'webkit',
-        brands: [],
         beats: ['safari'],
         match: [
             { product: 'Version', with: ['Safari'], os: osIn('ios'), fallback: true },
@@ -298,42 +277,36 @@ const rows = {
         label: 'Samsung Internet',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         match: ['SamsungBrowser'],
     },
     'uc-browser': {
         label: 'UC Browser',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         match: ['UCBrowser'],
     },
     vivaldi: {
         label: 'Vivaldi',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         match: ['Vivaldi'],
     },
     'vivo-browser': {
         label: 'Vivo Browser',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         match: ['VivoBrowser'],
     },
     whale: {
         label: 'Whale',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         match: ['Whale'],
     },
     'yandex-browser': {
         label: 'Yandex Browser',
         family: 'chromium',
         engine: 'blink',
-        brands: [],
         match: ['YaBrowser'],
     },
 } as const satisfies Readonly<Record<string, BrowserRow>>;

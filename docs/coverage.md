@@ -176,18 +176,19 @@ reference, label, Client Hints brand, and vendor model prefix, so a broken row f
 A match signal uses these fields. `compileMatcher` validates the combinations when the catalog loads, so a
 contradictory row throws before any string is parsed.
 
-| Field              | Use                    | Rule                                                             |
-| ------------------ | ---------------------- | ---------------------------------------------------------------- |
-| `product`          | A `Name/Version` token | Exactly one of `product` or `words`                              |
-| `words`            | A run of words         | Exactly one of `product` or `words`                              |
-| `productIs`        | Product value filter   | Only with `product`                                              |
-| `skip`             | Version word offset    | Only with `words`                                                |
-| `versionFrom`      | Version source token   | A missing source fails the signal                                |
-| `versionPrefer`    | Preferred version      | A missing source falls back to the token; not with `versionFrom` |
-| `with` / `without` | Presence checks        | Product or word names                                            |
-| `os`               | OS gate                | OS ids                                                           |
-| `versionOptional`  | Allow no version       | Boolean                                                          |
-| `fallback`         | Generic identity       | Boolean                                                          |
+| Field              | Use                    | Rule                                                                                 |
+| ------------------ | ---------------------- | ------------------------------------------------------------------------------------ |
+| `product`          | A `Name/Version` token | Exactly one of `product` or `words`                                                  |
+| `words`            | A run of words         | Exactly one of `product` or `words`                                                  |
+| `productIs`        | Product value filter   | Only with `product`                                                                  |
+| `skip`             | Version word offset    | Only with `words`                                                                    |
+| `versionFrom`      | Version source token   | A missing source fails the signal                                                    |
+| `versionPrefer`    | Preferred version      | A missing source falls back to the token; not with `versionFrom`                     |
+| `with` / `without` | Presence checks        | Product or word names                                                                |
+| `os`               | OS gate                | OS ids                                                                               |
+| `versionOptional`  | Allow no version       | Boolean; the default for the browser, client and context catalogs                    |
+| `versionRequired`  | Drop without a version | Boolean; the default for the OS, device and CPU catalogs; not with `versionOptional` |
+| `fallback`         | Generic identity       | Boolean                                                                              |
 
 Reference strings live in the corpora under `test/data/` and are checked by `test/unit/user-agents.test.ts`.
 Adding one is a single entry in the matching file; the runner picks it up with no code change. Nothing

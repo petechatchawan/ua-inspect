@@ -3,8 +3,8 @@ import type { Version } from '../types';
 
 export interface OSRow extends RowSpec<string> {
     readonly label: string;
-    /** Sec-CH-UA-Platform values that name this OS. An empty list means none is known. */
-    readonly platforms: readonly string[];
+    /** Sec-CH-UA-Platform values that name this OS. Omitted when none is known. */
+    readonly platforms?: readonly string[];
     /** Maps a raw version to the one published scale. A null value means the raw number is not a version. */
     readonly scale?: {
         readonly ua?: Readonly<Record<string, string | null>>;
@@ -26,7 +26,6 @@ const rows = {
     },
     blackberry: {
         label: 'BlackBerry OS',
-        platforms: [],
         match: [{ words: 'bb10' }, { words: 'blackberry' }, { words: 'rim tablet os' }],
     },
     chromeos: {
@@ -36,7 +35,6 @@ const rows = {
     },
     'firefox-os': {
         label: 'Firefox OS',
-        platforms: [],
         // A Firefox OS phone is `(Mobile; rv:14.0)` with no platform word at all, so the gate is the
         // absence of every other platform token, not the presence of one.
         match: [
@@ -51,12 +49,10 @@ const rows = {
     },
     fuchsia: {
         label: 'Fuchsia',
-        platforms: [],
         match: [{ words: 'fuchsia' }],
     },
     harmonyos: {
         label: 'HarmonyOS',
-        platforms: [],
         beats: ['android'],
         match: [{ words: 'harmonyos' }],
     },
@@ -73,7 +69,7 @@ const rows = {
             { words: 'ios', fallback: true },
         ],
     },
-    kaios: { label: 'KaiOS', platforms: [], match: [{ words: 'kaios', versionRequired: true }] },
+    kaios: { label: 'KaiOS', match: [{ words: 'kaios', versionRequired: true }] },
     linux: {
         label: 'Linux',
         platforms: ['Linux'],
@@ -88,20 +84,17 @@ const rows = {
     },
     openharmony: {
         label: 'OpenHarmony',
-        platforms: [],
         // HarmonyOS NEXT User-Agents carry `Windows NT` or `Android` beside `OpenHarmony`.
         beats: ['android', 'harmonyos', 'linux', 'windows'],
         match: [{ words: 'openharmony' }],
     },
     steamos: {
         label: 'SteamOS',
-        platforms: [],
         beats: ['linux'],
         match: [{ words: 'steamdeck' }, { words: 'steam', with: ['valve'] }],
     },
     symbian: {
         label: 'Symbian',
-        platforms: [],
         match: [
             { product: 'SymbianOS', versionRequired: true },
             { words: 'symbian' },
@@ -109,20 +102,17 @@ const rows = {
             { words: 'series60' },
         ],
     },
-    tizen: { label: 'Tizen', platforms: [], match: [{ words: 'tizen', versionRequired: true }] },
+    tizen: { label: 'Tizen', match: [{ words: 'tizen', versionRequired: true }] },
     tvos: {
         label: 'tvOS',
-        platforms: [],
         match: [{ product: 'AppleTV', versionRequired: true }, { words: 'appletv' }],
     },
     watchos: {
         label: 'watchOS',
-        platforms: [],
         match: [{ product: 'watchOS', versionRequired: true }],
     },
     webos: {
         label: 'webOS',
-        platforms: [],
         beats: ['linux'],
         match: [
             { product: 'webOS', versionRequired: true },
@@ -152,7 +142,6 @@ const rows = {
     },
     'windows-phone': {
         label: 'Windows Phone',
-        platforms: [],
         beats: ['android', 'ios', 'linux', 'macos', 'windows'],
         match: [
             { words: 'windows phone os' },
