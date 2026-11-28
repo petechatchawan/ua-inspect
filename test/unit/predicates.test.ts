@@ -128,6 +128,16 @@ describe('is', () => {
         warn.mockRestore();
     });
 
+    it('returns false for an unknown query key and warns', () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        expect(is(chromeAndroid, { browser: 'chrome-mobile', osx: 'android' } as never)).toBe(
+            false,
+        );
+        expect(is(chromeAndroid, { brwser: 'chrome-mobile' } as never)).toBe(false);
+        expect(warn).toHaveBeenCalledWith(expect.stringContaining('unknown query key'));
+        warn.mockRestore();
+    });
+
     it('matches any value of an array', () => {
         expect(is(edgeWindows, { browser: ['chrome', 'edge'] })).toBe(true);
         expect(is(edgeWindows, { browser: ['chrome', 'firefox'] })).toBe(false);

@@ -17,6 +17,7 @@ Reports an iPad as `ios`, removes the `ipados` id, and makes `is()` reject queri
 - Chrome on iOS (`CriOS`) reports `chrome-mobile` instead of `chrome`. `is(info, { browser: 'chrome' })` no longer matches Chrome on an iPhone or iPad. Use `chrome-mobile` or `{ family: 'chromium' }`. Family `chromium` and engine `webkit` are unchanged.
 - `is()` rejects an unknown query key, a literal empty array such as `{ browser: [] }`, and an empty object literal at compile time. A key beside a valid key that is not in `Query` no longer compiles. The empty literal was always true, so no runtime result changes, and JavaScript callers still get `true` and a development warning.
 - `is()` returns `false` for a query that is not an object or is an array, and warns once in development. A string or array query returned `true` and `null` threw.
+- `is()` returns `false` for a query that has a key outside `Query`, and warns once in development. It used to ignore that key, so `{ browser: 'chrome', osx: 'android' }` matched any Chrome.
 
 ### Fixed
 

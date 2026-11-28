@@ -353,7 +353,7 @@ is(info, { browser: 'chrome', brwser: 'edge' }); // error: unknown key
 is(info, { browser: [] });         // error: an empty array never matches
 ```
 
-An unknown id never matches. At runtime, an unknown query key is ignored and warns in development. `device: 'tablet'` is exact, so a tablet is not `mobile`.
+An unknown id never matches. At runtime, an unknown query key makes `is()` return `false` and warns in development. `device: 'tablet'` is exact, so a tablet is not `mobile`.
 
 The device helpers read `device.type` directly and narrow it. `isMobile`, `isTablet` and
 `isDesktop` match one type each. `isIPad` narrows `device.model` to `'iPad'`. An iPad reports
@@ -495,7 +495,7 @@ A value that is not a `Version` returns `false`.
 | `is(info, { browser: 'chrome' })` on a phone | `false` since 1.1.0                                                    | `chrome-mobile`, both ids, or `family: 'chromium'`      |
 | `is(info, {})`                               | Always `true` in JavaScript; the TypeScript literal no longer compiles | Name at least one key                                   |
 | `is(info, { browser: 'Chrome' })`            | Always `false`                                                         | Ids are lowercase                                       |
-| `is(info, { brower: 'chrome' })`             | `true`, and a development warning since 1.2                            | Fix the key. TypeScript rejects it on an object literal |
+| `is(info, { brower: 'chrome' })`             | `false`, and a development warning                                     | Fix the key. TypeScript rejects it on an object literal |
 | `info.browser.version > 120`                 | Always `false`                                                         | `atLeast(info.browser.version, '120')`                  |
 | `` `${info.browser.version}` `` before 1.2   | `[object Object]`                                                      | `info.browser.version?.full`, or upgrade                |
 | `labels.browser[info.browser.name]`          | `undefined` when no browser is known                                   | Guard the id, as the examples do                        |
@@ -601,7 +601,7 @@ Check that the header source is a `Request`, a `Headers` object, or a plain reco
 
 ### `is()` matches everything or nothing
 
-TypeScript rejects an unknown key, a literal empty array, and an empty query. In JavaScript, an empty query is always true. A misspelled key is ignored, and a key whose value is `undefined` does not filter. A query that is not an object, or is an array, returns `false`. Development builds warn once for each case. In production, add a test with a known `UAInfo` and a literal query.
+TypeScript rejects an unknown key, a literal empty array, and an empty query. In JavaScript, an empty query is always true. A misspelled key returns `false`, and a key whose value is `undefined` does not filter. A query that is not an object, or is an array, returns `false`. Development builds warn once for each case. In production, add a test with a known `UAInfo` and a literal query.
 
 ## CommonJS
 

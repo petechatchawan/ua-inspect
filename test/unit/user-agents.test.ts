@@ -111,7 +111,7 @@ const UNPROVEN_IDS = [
     'os-chromeos',
     'os-ios-26-frozen',
     'os-ios-5-1-1',
-    'os-ipados-26-frozen',
+    'os-ios-ipad-26-frozen',
     'os-linux',
     'os-macos-10-15-7',
     'os-windows-10',
