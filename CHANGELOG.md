@@ -58,6 +58,7 @@ Fixes OnePlus CPH detection and widens the model prefixes for five existing vend
 - The compiler enables `noUncheckedIndexedAccess`, `noFallthroughCasesInSwitch`, and `noImplicitReturns`. Every array read in the matcher and scanner that could be out of range is guarded.
 - Coverage thresholds rise to 97% statements, 92% branches, 98% functions, and 98% lines.
 - A seeded property test covers the never-throw and fixed-shape contract with 2,000 random inputs.
+- ESLint bans the `RegExp` identifier in `src`, which also covers `RegExp('a')`, `globalThis.RegExp`, `Reflect.construct(RegExp, …)`, and a `RegExp` parameter, and bans non-null assertions. `test/unit/lint-rules.test.ts` pins both.
 - Upgrade Vitest and the V8 coverage provider to 5.1.0. Critical test-runner advisories drop to none, and development now requires Node.js 22.12 or later. The published package still supports Node.js 18.
 - The remaining moderate audit advisories are in ESLint 10 and typescript-eslint. The audit offers only major downgrades, and none ship in the package.
 - Raise the root bundle budget to 12,000 bytes gzip so catalog additions have headroom.

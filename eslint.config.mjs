@@ -10,7 +10,7 @@ const restrictedSyntax = [
             'Use a catalog signal. Regular expressions are banned here so matching stays linear.',
     },
     {
-        selector: "NewExpression[callee.name='RegExp']",
+        selector: "Identifier[name='RegExp']",
         message:
             'Use a catalog signal. Regular expressions are banned here so matching stays linear.',
     },
@@ -78,6 +78,9 @@ export default [
     },
     {
         files: ['src/**/*.ts'],
-        rules: { 'no-restricted-syntax': ['error', ...restrictedSyntax] },
+        rules: {
+            'no-restricted-syntax': ['error', ...restrictedSyntax],
+            '@typescript-eslint/no-non-null-assertion': 'error',
+        },
     },
 ];
