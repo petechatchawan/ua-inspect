@@ -100,7 +100,7 @@ function is<Q extends Query>(
 ): info is UAInfo & Narrowed<Q>;
 ```
 
-Keys combine with AND. The values of one key combine with OR. An unknown id never matches. At runtime, an unknown query key is ignored and warns in Node.js development. A query widened to `Query` does not narrow fields that it does not name. TypeScript rejects an unknown key, a literal empty array such as `{ browser: [] }`, and an empty object literal. A query that is not an object, or is an array, returns `false`. A key whose value is `undefined` matches everything and warns in development.
+Keys combine with AND. The values of one key combine with OR. An unknown id never matches. At runtime, an unknown query key makes `is()` return `false` and warns in Node.js development. A query widened to `Query` does not narrow fields that it does not name. TypeScript rejects an unknown key, a literal empty array such as `{ browser: [] }`, and an empty object literal. A query that is not an object, or is an array, returns `false`. A key whose value is `undefined` matches everything and warns in development.
 
 | Key           | Values                                                     |
 | ------------- | ---------------------------------------------------------- |

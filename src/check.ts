@@ -129,7 +129,7 @@ function warnAboutQuery(query: Query): void {
  * key combine with OR. The predicate narrows only the fields the query type guarantees.
  *
  * TypeScript rejects an unknown key, a literal empty array, and an empty query. At runtime, an
- * unknown key is ignored and an empty object returns `true`, each with a development warning. A
+ * unknown key returns `false` and an empty object returns `true`, each with a development warning. A
  * query that is not an object, or is an array, returns `false` and warns once in development.
  *
  * @example
@@ -146,6 +146,9 @@ export function is<Q extends Query>(
         return false;
     }
     if (IS_DEVELOPMENT) warnAboutQuery(query);
+    for (const key of Object.keys(query)) {
+        if (!QUERY_KEYS.has(key)) return false;
+    }
     return (
         matches(info.browser.name, query.browser) &&
         matches(info.browser.family, query.family) &&
