@@ -22,7 +22,8 @@ type Many<T> = T | readonly T[];
 /**
  * What to look for. Keys combine with AND and the values of one key combine with OR, so
  * `{ browser: 'chrome', os: ['android', 'harmonyos'] }` is Chrome on Android or HarmonyOS.
- * Every value is a stable lowercase ID, and a misspelled one fails to compile.
+ * Every value is a stable lowercase ID, and a misspelled one fails to compile. `is()` also rejects
+ * an unknown key, an empty array literal, and an empty query at compile time.
  */
 export interface Query {
     readonly browser?: Many<BrowserId>;
@@ -38,6 +39,10 @@ export interface Query {
     readonly contextType?: Many<ContextType>;
     readonly app?: Many<AppId>;
 }
+
+// `is()` rejects a query that names no key, a literal empty array, and any key that is not in `Query`.
+type NoEmpty<V> = V extends readonly never[] ? never : V;
+type Strict<Q> = { readonly [K in keyof Q]: K extends keyof Query ? NoEmpty<Q[K]> : never };
 
 type Element<T> = T extends readonly (infer U)[] ? U : T;
 // A key only counts when the query type guarantees a value for it. An optional key, or a query
@@ -123,6 +128,10 @@ function warnAboutQuery(query: Query): void {
  * True when `info` satisfies every key of the query. Keys combine with AND, and the values of one
  * key combine with OR. The predicate narrows only the fields the query type guarantees.
  *
+ * TypeScript rejects an unknown key, a literal empty array, and an empty query. At runtime, an
+ * unknown key is ignored and an empty object returns `true`, each with a development warning. A
+ * query that is not an object returns `false` and warns once in development.
+ *
  * @example
  * if (is(info, { browser: ['chrome', 'edge'], os: 'windows' })) {
  *     info.browser.name; // 'chrome' | 'edge'
@@ -130,8 +139,12 @@ function warnAboutQuery(query: Query): void {
  */
 export function is<Q extends Query>(
     info: UAInfo,
-    query: keyof Q extends never ? never : Q,
+    query: keyof Q extends never ? never : Q & Strict<Q>,
 ): info is UAInfo & Narrowed<Q> {
+    if (typeof query !== 'object' || query === null) {
+        if (IS_DEVELOPMENT) warnOnce('invalid-query', 'is(): the query must be an object.');
+        return false;
+    }
     if (IS_DEVELOPMENT) warnAboutQuery(query);
     return (
         matches(info.browser.name, query.browser) &&

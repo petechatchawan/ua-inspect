@@ -11,7 +11,7 @@ import {
 } from '../../src/check';
 import { resolve } from '../../src/core/resolve';
 import { parse } from '../../src/parse';
-import type { UAInfo } from '../../src/types';
+import type { BrowserId, UAInfo } from '../../src/types';
 
 const chromeAndroid = parse(
     'Mozilla/5.0 (Linux; Android 16; Pixel 10 Pro) AppleWebKit/537.36 ' +
@@ -76,6 +76,33 @@ function assertEmptyQueryRejected(info: UAInfo): void {
 }
 void assertEmptyQueryRejected;
 
+// Compile-time contract. A typo, an unknown key beside a valid one, and a literal empty array are
+// rejected. Widened and dynamic queries still compile.
+function assertStrictQuery(info: UAInfo, widened: Query, ids: BrowserId[]): void {
+    // @ts-expect-error an unknown key beside a valid key
+    is(info, { browser: 'chrome', osx: 'android' });
+    // @ts-expect-error a lone typo key
+    is(info, { brwser: 'firefox' });
+    // @ts-expect-error an empty array literal never matches
+    is(info, { browser: [] });
+    // @ts-expect-error an empty array literal beside a valid key
+    is(info, { browser: 'chrome', os: [] });
+    // @ts-expect-error a wrong dimension id
+    is(info, { os: 'chrome' });
+
+    is(info, { browser: ['chrome'] as const });
+    is(info, widened);
+    is(info, { browser: ids });
+    if (is(info, { browser: ['chrome', 'edge'], os: 'windows' })) {
+        const name: 'chrome' | 'edge' = info.browser.name;
+        const os: 'windows' = info.os.name;
+        // @ts-expect-error the name is not narrowed to a single id
+        const only: 'chrome' = info.browser.name;
+        void [name, os, only];
+    }
+}
+void assertStrictQuery;
+
 describe('is', () => {
     it('matches every key of the query', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -85,6 +112,17 @@ describe('is', () => {
         expect(is(chromeAndroid, { browser: 'chrome-mobile', os: 'ios' })).toBe(false);
         expect(is(chromeAndroid, {} as Query)).toBe(true);
         expect(warn).toHaveBeenCalledWith(expect.stringContaining('empty query'));
+        warn.mockRestore();
+    });
+
+    it('returns false for a query that is not an object', () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        expect(is(chromeAndroid, 'chrome' as never)).toBe(false);
+        expect(is(chromeAndroid, null as never)).toBe(false);
+        expect(is(chromeAndroid, undefined as never)).toBe(false);
+        expect(is(chromeAndroid, 1 as never)).toBe(false);
+        expect(warn).toHaveBeenCalledTimes(1);
+        expect(warn).toHaveBeenCalledWith(expect.stringContaining('must be an object'));
         warn.mockRestore();
     });
 

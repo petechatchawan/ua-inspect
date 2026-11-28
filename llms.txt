@@ -85,11 +85,11 @@ if (isWebView(info)) { /* browser.mode is webview */ }
 ## Pitfalls
 
 1. `is(info, { browser: 'chrome' })` is false on a phone. Use `chrome-mobile` or `family: 'chromium'`.
-3. `info.browser.version > 120` is false. `Version` is an object. Use `atLeast()`.
-4. `labels.browser[info.browser.name]` is `undefined` when no browser is known. Guard the id.
-5. `parse(request)` returns all-null fields. Use `parseRequest(request)`.
-6. `detect()` throws during SSR. Use `parse()` or `parseRequest()`.
-7. `is(info, {})` is always true in JavaScript, and the literal no longer compiles in TypeScript. A misspelled key is ignored, and a key whose value is `undefined` does not filter. Name real keys. Development builds warn.
+2. `info.browser.version > 120` is false. `Version` is an object. Use `atLeast()`.
+3. `labels.browser[info.browser.name]` is `undefined` when no browser is known. Guard the id.
+4. `parse(request)` returns all-null fields. Use `parseRequest(request)`.
+5. `detect()` throws during SSR. Use `parse()` or `parseRequest()`.
+6. `is(info, {})` is always true in JavaScript, and TypeScript rejects it, an unknown key, and a literal empty array. A query that is not an object returns false. A misspelled key is ignored, and a key whose value is `undefined` does not filter. Name real keys. Development builds warn.
 
 ## Links
 

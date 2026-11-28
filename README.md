@@ -349,6 +349,8 @@ if (is(info, { browser: 'chrome' })) {
 is(info, { browser: 'chrom' });    // error
 is(info, { browser: 'android' });  // error: an OS id is not a browser id
 is(info, { vendor: 'Samsung' });   // error: vendor ids are lowercase
+is(info, { browser: 'chrome', brwser: 'edge' }); // error: unknown key
+is(info, { browser: [] });         // error: an empty array never matches
 ```
 
 An unknown id never matches. At runtime, an unknown query key is ignored and warns in development. `device: 'tablet'` is exact, so a tablet is not `mobile`.
@@ -599,7 +601,7 @@ Check that the header source is a `Request`, a `Headers` object, or a plain reco
 
 ### `is()` matches everything or nothing
 
-An empty query is always true in JavaScript, and the literal no longer compiles in TypeScript. A misspelled key is ignored, and a key whose value is `undefined` does not filter. Development builds warn once for each case. In production, add a test with a known `UAInfo` and a literal query.
+TypeScript rejects an unknown key, a literal empty array, and an empty query. In JavaScript, an empty query is always true. A misspelled key is ignored, and a key whose value is `undefined` does not filter. A query that is not an object returns `false`. Development builds warn once for each case. In production, add a test with a known `UAInfo` and a literal query.
 
 ## CommonJS
 

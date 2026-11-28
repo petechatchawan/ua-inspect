@@ -96,11 +96,11 @@ The result can combine three evidence sources: the User-Agent, Client Hints, and
 ```ts
 function is<Q extends Query>(
     info: UAInfo,
-    query: keyof Q extends never ? never : Q,
+    query: keyof Q extends never ? never : Q & Strict<Q>,
 ): info is UAInfo & Narrowed<Q>;
 ```
 
-Keys combine with AND. The values of one key combine with OR. An unknown id never matches. At runtime, an unknown query key is ignored and warns in Node.js development. A query widened to `Query` does not narrow fields that it does not name. An empty object literal is rejected at compile time. A key whose value is `undefined` matches everything and warns in development.
+Keys combine with AND. The values of one key combine with OR. An unknown id never matches. At runtime, an unknown query key is ignored and warns in Node.js development. A query widened to `Query` does not narrow fields that it does not name. TypeScript rejects an unknown key, a literal empty array such as `{ browser: [] }`, and an empty object literal. A query that is not a non-null object returns `false`. A key whose value is `undefined` matches everything and warns in development.
 
 | Key           | Values                                                     |
 | ------------- | ---------------------------------------------------------- |
@@ -117,7 +117,7 @@ Keys combine with AND. The values of one key combine with OR. An unknown id neve
 | `contextType` | `ContextType`                                              |
 | `app`         | `AppId`                                                    |
 
-In Node.js development, `is()` warns once for an unknown key, once for an empty query, and once for a key whose value is `undefined`. The return value does not change, and production is silent.
+In Node.js development, `is()` warns once for an unknown key, once for an empty query, once for a key whose value is `undefined`, and once for a query that is not an object. The return value does not change, and production is silent.
 
 ### `atLeast(version, minimum)`
 
