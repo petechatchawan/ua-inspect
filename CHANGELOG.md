@@ -5,33 +5,17 @@ All notable changes to `ua-inspect` are documented in this file.
 > Versions 1.1.2, 1.2.0, and 1.3.0 are listed below but are not available on npm. Their changes
 > first shipped in 1.4.0.
 
-## 1.6.0 — 2026-11-10
+## 1.6.1 — 2026-11-29
 
-Fixes OnePlus CPH detection and widens the model prefixes for five existing vendor rows.
-
-### Fixed
-
-- OnePlus `CPH` model codes, including the OnePlus 11, 12, 12R, 13, 13R, Open, and Nord families, report `oneplus` instead of `oppo`. Oppo and OnePlus share the `CPH` prefix, so the OnePlus codes are listed in full.
-- `atLeast()` rejects a minimum that is not a dotted version, such as `150abc`, `150.`, or `150..1`. The documentation already promised this.
-
-### Changed
-
-- `Xiaomi <model>`, Honor `BVL-`, Sony `XQ-`, Nokia `TA-`, and the listed OnePlus pad `OPD` codes now report their vendor instead of `null`.
-
-### Internal
-
-- [docs/api.md](docs/api.md) is part of the public documentation and is checked by `pack:check`.
-- The ESLint flat config declares the test and script globals. CI runs the lint step only on Node.js 20 and later because ESLint 10 does not support Node.js 18.
-- The release steps push the version tag with `master`, so the publish workflow sees the tag on `HEAD`.
-
-## Unreleased
+Reports an iPad as `ios`, removes the `ipados` id, and makes `is()` reject queries that cannot work. Chrome on iOS now reports `chrome-mobile`, as the 1.1.0 migration table already said. Read the breaking list and "Migrating to 1.6.1" in the README before upgrading.
 
 ### Breaking changes
 
 - The `ipados` OS id is removed. An iPad reports `os.name: 'ios'`, with `device` `tablet` and model `iPad`. A `Sec-CH-UA-Platform: "iPadOS"` hint resolves to `ios`. `OSId` and `labels.os` lose `ipados`.
 - `isIPadOS` is removed from `ua-inspect` and `ua-inspect/check`.
 - `isIPad` is a type predicate on `device.model`. It no longer returns true from the OS, which is never `ipados` now.
-- `is()` rejects an unknown query key and a literal empty array such as `{ browser: [] }` at compile time. A key beside a valid key that is not in `Query` no longer compiles.
+- Chrome on iOS (`CriOS`) reports `chrome-mobile` instead of `chrome`. `is(info, { browser: 'chrome' })` no longer matches Chrome on an iPhone or iPad. Use `chrome-mobile` or `{ family: 'chromium' }`. Family `chromium` and engine `webkit` are unchanged.
+- `is()` rejects an unknown query key, a literal empty array such as `{ browser: [] }`, and an empty object literal at compile time. A key beside a valid key that is not in `Query` no longer compiles. The empty literal was always true, so no runtime result changes, and JavaScript callers still get `true` and a development warning.
 - `is()` returns `false` for a query that is not an object or is an array, and warns once in development. A string or array query returned `true` and `null` threw.
 
 ### Fixed
@@ -43,9 +27,7 @@ Fixes OnePlus CPH detection and widens the model prefixes for five existing vend
 
 ### Changed
 
-- Chrome on iOS (`CriOS`) reports `chrome-mobile` instead of `chrome`, as the 1.1.0 migration table in the README already said. Family `chromium` and engine `webkit` are unchanged.
 - A `Version` copied through JSON or `structuredClone` is a plain `{ full, major, minor, patch }` with no `toString()`. The documentation now says to read `full`.
-- `is(info, {})` no longer compiles. The literal was always true, so no runtime result changes. JavaScript callers still get `true` and a development warning.
 - `is()` warns once in development when a query key is set to `undefined`, because that key does not filter.
 - `isBot()` narrows `client.type` to `bot`, `crawler`, or `ai-crawler`.
 
@@ -66,6 +48,25 @@ Fixes OnePlus CPH detection and widens the model prefixes for five existing vend
 - Add a real OnePlus 12R `CPH2609` capture to the device fixtures.
 - Pin CI to Ubuntu 24.04 and update `upload-artifact` to v7.
 - Correct the release history in `docs/backlog.md`.
+
+## 1.6.0 — 2026-11-10
+
+Fixes OnePlus CPH detection and widens the model prefixes for five existing vendor rows.
+
+### Fixed
+
+- OnePlus `CPH` model codes, including the OnePlus 11, 12, 12R, 13, 13R, Open, and Nord families, report `oneplus` instead of `oppo`. Oppo and OnePlus share the `CPH` prefix, so the OnePlus codes are listed in full.
+- `atLeast()` rejects a minimum that is not a dotted version, such as `150abc`, `150.`, or `150..1`. The documentation already promised this.
+
+### Changed
+
+- `Xiaomi <model>`, Honor `BVL-`, Sony `XQ-`, Nokia `TA-`, and the listed OnePlus pad `OPD` codes now report their vendor instead of `null`.
+
+### Internal
+
+- [docs/api.md](docs/api.md) is part of the public documentation and is checked by `pack:check`.
+- The ESLint flat config declares the test and script globals. CI runs the lint step only on Node.js 20 and later because ESLint 10 does not support Node.js 18.
+- The release steps push the version tag with `master`, so the publish workflow sees the tag on `HEAD`.
 
 ## 1.5.0 — 2026-11-09
 
