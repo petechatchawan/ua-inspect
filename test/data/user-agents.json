@@ -928,7 +928,7 @@
         }
     },
     {
-        "id": "edge-ipados-26-7-1",
+        "id": "edge-ios-ipad-26-7-1",
         "ua": "Mozilla/5.0 (iPad; CPU OS 26_7_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) EdgiOS/155.0.4283.61 Version/26.0 Mobile/15E148 Safari/604.1",
         "src": "observed:user-supplied@2026-11-05",
         "expect": {
